@@ -9,15 +9,11 @@
 
 <style>
 :root{
---o:#ff7417;
---b:#1676ff;
---r:#e83e52;
---g:#37d99a;
---bg:#080b12;
---p:rgba(17,23,35,.92);
+--o:#ff7417;--b:#1676ff;--r:#e83e52;
+--g:#37d99a;--bg:#080b12;
+--p:rgba(17,23,35,.94);
 --bd:rgba(255,255,255,.09);
---muted:#93a0b2;
---white:#f4f6fa
+--muted:#93a0b2;--white:#f4f6fa
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -55,7 +51,7 @@ opacity:.3;animation:scan 10s linear infinite
 .topbar{
 height:76px;padding:0 25px;display:flex;
 align-items:center;justify-content:space-between;
-background:#080b12dc;border-bottom:1px solid var(--bd);
+background:#080b12ed;border-bottom:1px solid var(--bd);
 backdrop-filter:blur(18px);position:sticky;top:0;z-index:50
 }
 .brand{display:flex;align-items:center;gap:12px}
@@ -149,7 +145,8 @@ transform:translateX(-100%);animation:shine 7s infinite
 position:absolute;left:8%;top:50%;transform:translateY(-50%);
 width:175px;height:175px;border-radius:50%;
 border:1px solid #ff741733;display:grid;place-items:center;
-font-size:80px;color:#ff741744;box-shadow:0 0 70px #ff741711,inset 0 0 45px #ff741711
+font-size:80px;color:#ff741744;
+box-shadow:0 0 70px #ff741711,inset 0 0 45px #ff741711
 }
 .hero-mark:before,.hero-mark:after{
 content:"";position:absolute;inset:-15px;
@@ -176,10 +173,7 @@ padding:20px 14px;border:1px solid var(--bd);
 background:var(--p);border-radius:14px;cursor:pointer;
 text-align:right;transition:.3s
 }
-.quick-card:hover{
-transform:translateY(-5px);border-color:var(--o);
-box-shadow:0 12px 30px #ff741714
-}
+.quick-card:hover{transform:translateY(-5px);border-color:var(--o);box-shadow:0 12px 30px #ff741714}
 .quick-icon{font-size:26px;display:block;margin-bottom:14px}
 .quick-card h4{font-size:13px}
 .quick-card p{font-size:10px;color:var(--muted);margin-top:7px}
@@ -307,7 +301,6 @@ main{padding:15px}.topbar{padding:0 14px}
 </head>
 
 <body>
-
 <div class="visual-bg">
 <canvas id="particles"></canvas>
 <div class="glow one"></div>
@@ -317,7 +310,6 @@ main{padding:15px}.topbar{padding:0 14px}
 </div>
 
 <div class="app">
-
 <header class="topbar">
 <div class="brand">
 <div class="brand-logo">✦</div>
@@ -328,24 +320,21 @@ main{padding:15px}.topbar{padding:0 14px}
 </div>
 <div class="top-actions">
 <span class="system-status"><i class="status-dot"></i>النظام متصل</span>
-<button class="menu-button" onclick="toggleMenu()" aria-label="فتح القائمة">☰</button>
+<button class="menu-button" onclick="toggleMenu()">☰</button>
 </div>
 </header>
 
-<div id="overlay" onclick="toggleMenu()"></div>
+<div id="overlay" onclick="closeMenu()"></div>
 
 <div class="layout">
-
 <aside class="sidebar" id="sidebar">
 <div class="side-label">القائمة الرئيسية</div>
-
 <button class="nav-link active" data-page="home" onclick="navigate('home')"><span class="nav-icon">⌂</span>لوحة القيادة</button>
 <button class="nav-link" data-page="leadership" onclick="navigate('leadership')"><span class="nav-icon">🏛️</span>القيادة والإدارة</button>
 <button class="nav-link" data-page="ranks" onclick="navigate('ranks')"><span class="nav-icon">🎖️</span>الرتب العسكرية</button>
 <button class="nav-link" data-page="teams" onclick="navigate('teams')"><span class="nav-icon">🛡️</span>الفرق المتخصصة</button>
 
 <div class="side-label">الأنظمة والتعليمات</div>
-
 <button class="nav-link" data-page="laws" onclick="navigate('laws')"><span class="nav-icon">📜</span>اللائحة الداخلية</button>
 <button class="nav-link" data-page="discipline" onclick="navigate('discipline')"><span class="nav-icon">⚖️</span>القوانين التأديبية</button>
 <button class="nav-link" data-page="arrest" onclick="navigate('arrest')"><span class="nav-icon">🤝</span>قوانين الاعتقال</button>
@@ -353,7 +342,6 @@ main{padding:15px}.topbar{padding:0 14px}
 <button class="nav-link" data-page="guide" onclick="navigate('guide')"><span class="nav-icon">📖</span>دليل الشرطة</button>
 
 <div class="side-label">المعلومات</div>
-
 <button class="nav-link" data-page="news" onclick="navigate('news')"><span class="nav-icon">📢</span>الإعلانات والتحديثات</button>
 <button class="nav-link" data-page="search" onclick="navigate('search')"><span class="nav-icon">⌕</span>البحث في الموقع</button>
 
@@ -365,9 +353,7 @@ main{padding:15px}.topbar{padding:0 14px}
 
 <main>
 
-<!-- HOME -->
 <section class="page active" id="home">
-
 <div class="hero">
 <div class="hero-content">
 <div class="eyebrow">CHICO NORTH AFRICA • POLICE DEPARTMENT</div>
@@ -380,12 +366,11 @@ main{padding:15px}.topbar{padding:0 14px}
 <div class="stats">
 <div class="stat"><div class="stat-top"><span>🎖️</span><span class="page-tag">RANKS</span></div><div class="stat-number">14</div><div class="stat-title">المستويات العسكرية</div></div>
 <div class="stat"><div class="stat-top"><span>🛡️</span><span class="page-tag">UNITS</span></div><div class="stat-number">04</div><div class="stat-title">الفرق المتخصصة</div></div>
-<div class="stat"><div class="stat-top"><span>📜</span><span class="page-tag">RULES</span></div><div class="stat-number">27</div><div class="stat-title">قواعد اللائحة المعلنة</div></div>
+<div class="stat"><div class="stat-top"><span>📜</span><span class="page-tag">RULES</span></div><div class="stat-number">27</div><div class="stat-title">قواعد اللائحة الداخلية</div></div>
 <div class="stat"><div class="stat-top"><span>📋</span><span class="page-tag">MACROS</span></div><div class="stat-number">23</div><div class="stat-title">المخالفات المعلنة</div></div>
 </div>
 
 <div class="section-title"><h3>الوصول السريع</h3><small>QUICK ACCESS</small></div>
-
 <div class="quick-grid">
 <div class="quick-card" onclick="navigate('laws')"><span class="quick-icon">📜</span><h4>اللائحة الداخلية</h4><p>قوانين العمل والانضباط</p></div>
 <div class="quick-card" onclick="navigate('discipline')"><span class="quick-icon">⚖️</span><h4>القوانين التأديبية</h4><p>المخالفات والعقوبات</p></div>
@@ -401,22 +386,19 @@ main{padding:15px}.topbar{padding:0 14px}
 </div>
 </section>
 
-<!-- LEADERSHIP -->
 <section class="page" id="leadership">
 <div class="page-heading"><div><h2>القيادة والإدارة</h2><p>الهيكل الإداري والتنظيمي للشرطة</p></div><span class="page-tag">COMMAND</span></div>
 <div class="panel"><h3>الجهة المؤسسة</h3><p>حكومة مدينة شيكو – وزارة الداخلية.</p></div>
 <div class="panel"><h3>القيادة العامة</h3><p>قائد الشرطة: السير أحمد.</p></div>
-<div class="panel"><h3>الإدارة والتنظيم</h3><p>قسم مخصص للهيكل الإداري والمسؤوليات الرسمية.</p></div>
+<div class="panel"><h3>الإدارة والتنظيم</h3><p>تتولى قيادة الشرطة الإشراف على الأفراد والرتب والفرق المتخصصة وتطبيق اللوائح الداخلية.</p></div>
 </section>
 
-<!-- RANKS -->
 <section class="page" id="ranks">
 <div class="page-heading"><div><h2>الرتب العسكرية</h2><p>التسلسل العسكري من المستوى 0 إلى 13</p></div><span class="page-tag">MILITARY RANKS</span></div>
 <input class="search-box" id="rankSearch" placeholder="ابحث عن رتبة أو رقم..." oninput="filterRanks()">
 <div class="rank-grid" id="rankGrid"></div>
 </section>
 
-<!-- TEAMS -->
 <section class="page" id="teams">
 <div class="page-heading"><div><h2>الفرق المتخصصة</h2><p>الوحدات التابعة لفصيل الشرطة</p></div><span class="page-tag">SPECIAL UNITS</span></div>
 <div class="panel"><h3>PPU</h3><p>وحدة الدوريات المرورية.</p></div>
@@ -425,254 +407,446 @@ main{padding:15px}.topbar{padding:0 14px}
 <div class="panel"><h3>SRT</h3><p>القوات الخاصة.</p></div>
 </section>
 
-<!-- LAWS -->
 <section class="page" id="laws">
 <div class="page-heading"><div><h2>اللائحة الداخلية</h2><p>القوانين والأنظمة الداخلية لفصيل شرطة شيكو</p></div><span class="page-tag">INTERNAL LAWS</span></div>
-<div class="legal-warning">يجب على جميع أفراد الشرطة الالتزام باللوائح والتعليمات المعتمدة.</div>
+<div class="legal-warning">يجب على جميع أفراد الشرطة الالتزام باللوائح والتعليمات المعتمدة. مخالفة هذه القواعد تعرض صاحبها للمساءلة الإدارية.</div>
 <div class="legal-group">
 <h3>📜 لائحة القوانين والأنظمة الداخلية</h3>
 <div id="internalLaws"></div>
 </div>
+<div class="panel"><h3>تنبيه إداري</h3><p>نحرص على تطبيق القوانين المنصوص عليها لضمان سير العمل داخل الفصيل.</p></div>
 </section>
 
-<!-- DISCIPLINE -->
 <section class="page" id="discipline">
 <div class="page-heading"><div><h2>القوانين التأديبية</h2><p>المخالفات التأديبية والعقوبات المقررة</p></div><span class="page-tag">DISCIPLINARY</span></div>
-<div class="legal-warning">كل تحذيرين يعادلان توبيخاً واحداً، وثلاثة توبيخات تعني الإزالة من منصب ضابط الشرطة.</div>
+<div class="legal-warning">كل تحذيرين يعادلان توبيخاً واحداً. وثلاثة توبيخات تعني الإزالة من منصب ضابط الشرطة.</div>
 <div id="disciplineList"></div>
 </section>
 
-<!-- ARREST -->
 <section class="page" id="arrest">
 <div class="page-heading"><div><h2>قوانين الاعتقال</h2><p>الإجراءات التنظيمية لتوثيق الاعتقال وإبلاغ أسبابه</p></div><span class="page-tag">ARREST RULES</span></div>
-<div class="legal-warning">يجب توثيق المخالفة وبيان سبب الاعتقال للموقوف، والالتزام بالإجراءات المعتمدة داخل المدينة.</div>
+<div class="legal-warning">يجب توثيق المخالفة وبيان سبب الاعتقال للموقوف والالتزام بالإجراءات المعتمدة داخل المدينة.</div>
 <div class="legal-group">
 <h3>📖 إجراءات الاعتقال</h3>
 <div id="arrestList"></div>
 </div>
 </section>
 
-<!-- MACROS -->
 <section class="page" id="macros">
 <div class="page-heading"><div><h2>جدول المايكروز</h2><p>قائمة المخالفات ومدد العقوبات المحددة</p></div><span class="page-tag">MACROS DATABASE</span></div>
 <div class="macro-tools">
-<input class="search-box" id="macroSearch" placeholder="ابحث برقم المخالفة أو اسمها..." oninput="filterMacros()">
+<input class="search-box" id="macroSearch" placeholder="ابحث برقم المخالفة أو اسمها أو المدة..." oninput="filterMacros()">
 </div>
 <div class="macro-count" id="macroCount"></div>
 <div class="macro-grid" id="macroGrid"></div>
 </section>
 
-<!-- GUIDE -->
 <section class="page" id="guide">
 <div class="page-heading"><div><h2>دليل الشرطة</h2><p>الإرشادات والتنظيم الداخلي</p></div><span class="page-tag">POLICE GUIDE</span></div>
 
 <div class="accordion">
 <div class="accordion-head" onclick="toggleAccordion(this)"><span>التحذيرات المباشرة</span><span class="arrow">⌄</span></div>
-<div class="accordion-content">يجب توضيح سبب التحذير للمواطن بطريقة واضحة ومحترمة، وفق قوانين المدينة.</div>
+<div class="accordion-content">يجب توضيح سبب التحذير للمواطن بطريقة واضحة ومحترمة، وفق قوانين المدينة. امنح الشخص فرصة لفهم التعليمات قبل اتخاذ الإجراء التالي.</div>
 </div>
 
 <div class="accordion">
 <div class="accordion-head" onclick="toggleAccordion(this)"><span>التنويهات</span><span class="arrow">⌄</span></div>
-<div class="accordion-content">تُستخدم التنويهات لإيصال التعليمات والمعلومات التنظيمية بوضوح.</div>
+<div class="accordion-content">تُستخدم التنويهات لإيصال التعليمات والمعلومات التنظيمية بوضوح. يجب أن تكون الرسائل مختصرة ومفهومة.</div>
 </div>
 
 <div class="accordion">
 <div class="accordion-head" onclick="toggleAccordion(this)"><span>حقوق المواطن أثناء الاعتقال</span><span class="arrow">⌄</span></div>
-<div class="accordion-content">يجب إبلاغ المواطن بسبب الاعتقال وقراءة الحقوق المقررة له وفق قوانين المدينة.</div>
+<div class="accordion-content">يجب إبلاغ المواطن بسبب الاعتقال وقراءة الحقوق المقررة له وفق قوانين ا
+  
+لمدينة، مع احترام كرامته والتعامل معه بمهنية ووضوح.</div>
 </div>
 
-<div class="panel"><h3>دليل المايكروز</h3><p>يمكن الرجوع إلى صفحة المايكروز للبحث عن رقم المخالفة ومدتها.<
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)">
+<span>التعامل مع المواطنين</span><span class="arrow">⌄</span>
+</div>
+<div class="accordion-content">
+يلتزم أفراد الشرطة بالتعامل باحترام ومهنية مع جميع المواطنين، وتجنب الاستفزاز أو إساءة استعمال الصلاحيات، والحرص على تطبيق الأنظمة بعدالة.
+</div>
+</div>
 
-  
-يمكن الرجوع إلى صفحة المايكروز للبحث عن رقم المخالفة ومدتها.</p></div>
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)">
+<span>التعامل مع الزملاء</span><span class="arrow">⌄</span>
+</div>
+<div class="accordion-content">
+يجب احترام جميع أفراد الفصيل، والتعاون بين الرتب، وتنفيذ التعليمات الإدارية المعتمدة، والمحافظة على روح الفريق.
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)">
+<span>الزي الرسمي والمركبات</span><span class="arrow">⌄</span>
+</div>
+<div class="accordion-content">
+يلتزم أفراد الشرطة بالزي والمركبات المعتمدة وفق الرتبة والوحدة التابعة لهم، وعدم استخدام ممتلكات الفصيل لأغراض شخصية.
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)">
+<span>التواصل الإداري</span><span class="arrow">⌄</span>
+</div>
+<div class="accordion-content">
+تتم المخاطبات الإدارية عبر القنوات الرسمية، مع احترام التسلسل القيادي وتقديم التقارير عند الحاجة.
+</div>
+</div>
+
 </section>
 
-<!-- NEWS -->
+<section class="page" id="recruitment">
+<div class="page-heading">
+<div>
+<h2>الانضمام إلى الشرطة</h2>
+<p>شروط القبول ومراحل الانتساب للفصيل</p>
+</div>
+<span class="page-tag">RECRUITMENT</span>
+</div>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">JOIN CHICO POLICE</div>
+<h1>كن جزءاً من<br><span>منظومة الشرطة</span></h1>
+<p>الانضباط والمسؤولية والعمل الجماعي أساس الخدمة الشرطية.</p>
+</div>
+<div class="hero-mark">✦</div>
+</div>
+
+<div class="section-title"><h3>شروط الانضمام</h3><small>REQUIREMENTS</small></div>
+
+<div class="panel">
+<h3>01 - المستوى المطلوب</h3>
+<p>يجب أن يكون المتقدم بالمستوى الخامس أو أعلى داخل المدينة.</p>
+</div>
+
+<div class="panel">
+<h3>02 - العمر المطلوب</h3>
+<p>ألا يقل عمر المتقدم عن 17 عاماً وفق شروط الفصيل.</p>
+</div>
+
+<div class="panel">
+<h3>03 - الالتزام</h3>
+<p>الالتزام بقوانين المدينة وقوانين الشرطة والتعليمات الإدارية.</p>
+</div>
+
+<div class="panel">
+<h3>04 - التواصل</h3>
+<p>امتلاك حساب Discord والقدرة على التواصل مع أعضاء الفصيل.</p>
+</div>
+
+<div class="panel">
+<h3>05 - المقابلة</h3>
+<p>اجتياز المقابلة الشخصية والتدريب الأولي بنجاح.</p>
+</div>
+
+<div class="section-title"><h3>مراحل القبول</h3><small>APPLICATION PROCESS</small></div>
+
+<div class="rank-card">
+<div class="rank-number">01</div>
+<div class="rank-info"><strong>تقديم الطلب</strong><small>إرسال طلب الانتساب</small></div>
+</div>
+<div class="rank-card">
+<div class="rank-number">02</div>
+<div class="rank-info"><strong>مراجعة الطلب</strong><small>التحقق من استيفاء الشروط</small></div>
+</div>
+<div class="rank-card">
+<div class="rank-number">03</div>
+<div class="rank-info"><strong>المقابلة الشخصية</strong><small>تقييم المتقدم</small></div>
+</div>
+<div class="rank-card">
+<div class="rank-number">04</div>
+<div class="rank-info"><strong>التدريب</strong><small>التعرف على الأنظمة والإجراءات</small></div>
+</div>
+
+</section>
+
 <section class="page" id="news">
 <div class="page-heading">
-<div><h2>الإعلانات والتحديثات</h2><p>آخر الأخبار والتنويهات الرسمية لفصيل الشرطة</p></div>
-<span class="page-tag">NEWS & UPDATES</span>
+<div><h2>الإعلانات والتحديثات</h2><p>مركز الأخبار والقرارات الإدارية</p></div>
+<span class="page-tag">NEWS CENTER</span>
 </div>
 
-<div class="panel">
-<h3>📢 الإعلانات الرسمية</h3>
-<p>ستظهر هنا الإعلانات والتعليمات الجديدة الصادرة عن قيادة الشرطة.</p>
-<p class="sub">لم تتم إضافة إعلانات جديدة حالياً.</p>
+<div class="legal-warning">
+تُعتمد الإعلانات المنشورة في هذا القسم كمعلومات تنظيمية للفصيل بعد اعتمادها من الإدارة.
 </div>
 
+<div id="newsList"></div>
+
 <div class="panel">
-<h3>🔔 التحديثات</h3>
-<p>تُستخدم هذه الصفحة للإعلان عن أي تغييرات في الأنظمة أو الرتب أو الإجراءات.</p>
+<h3>مركز الإعلانات</h3>
+<p>سيتم نشر القرارات والتحديثات الإدارية الجديدة هنا.</p>
 </div>
 </section>
 
-<!-- SEARCH -->
 <section class="page" id="search">
 <div class="page-heading">
-<div><h2>البحث في الموقع</h2><p>ابحث عن المعلومات والصفحات المتاحة</p></div>
-<span class="page-tag">GLOBAL SEARCH</span>
+<div><h2>البحث في الموقع</h2><p>محرك بحث شامل للأقسام والمعلومات</p></div>
+<span class="page-tag">SEARCH ENGINE</span>
 </div>
 
-<input class="search-box" id="globalSearchInput"
-placeholder="اكتب كلمة البحث..."
-oninput="runGlobalSearch()">
+<input class="search-box" id="globalSearch"
+placeholder="ابحث عن رتبة أو قانون أو مخالفة..."
+oninput="globalSearch()">
 
-<div id="globalResults">
-<div class="empty">اكتب كلمة للبحث في الموقع.</div>
-</div>
+<div id="searchResults"></div>
 </section>
-
-<footer>
-<strong>CHICO NORTH AFRICA POLICE</strong>
-<p>حكومة مدينة شيكو – وزارة الداخلية</p>
-<p>جميع الحقوق التنظيمية محفوظة © <span id="currentYear"></span></p>
-</footer>
 
 </main>
 </div>
+
+<footer>
+<strong>CHICO NORTH AFRICA POLICE</strong>
+<br>
+حكومة مدينة شيكو • وزارة الداخلية
+<br>
+البوابة التنظيمية لفصيل الشرطة
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
 </div>
 
 <script>
 /* =========================
-   بيانات الرتب
+   RANK DATABASE
 ========================= */
 
 const ranks = [
-{level:0,name:"مجند"},
-{level:1,name:"عسكري"},
-{level:2,name:"عريف"},
-{level:3,name:"رقيب"},
-{level:4,name:"رقيب أول"},
-{level:5,name:"ملازم"},
-{level:6,name:"نقيب"},
-{level:7,name:"رائد"},
-{level:8,name:"عقيد"},
-{level:9,name:"غير محددة"},
-{level:10,name:"غير محددة"},
-{level:11,name:"غير محددة"},
-{level:12,name:"غير محددة"},
-{level:13,name:"غير محددة"}
+"مجند",
+"عسكري",
+"عريف",
+"رقيب",
+"رقيب أول",
+"ملازم",
+"نقيب",
+"رائد",
+"عقيد",
+"عميد",
+"لواء",
+"لواء أول",
+"فريق",
+"فريق أول"
 ];
 
-/* =========================
-   البيانات القانونية
-   أضف النصوص الأصلية هنا
-========================= */
-
-const internalLaws = [];
-const disciplineRules = [];
-const arrestRules = [];
-const macros = [];
-
-/* =========================
-   عرض البيانات
-========================= */
-
 function renderRanks(list = ranks){
-const container = document.getElementById("rankGrid");
-if(!container) return;
+const grid = document.getElementById("rankGrid");
 
-container.innerHTML = list.map(rank => `
+grid.innerHTML = list.map(rank=>{
+const index = ranks.indexOf(rank);
+
+return `
 <div class="rank-card">
-<div class="rank-number">${rank.level}</div>
+<div class="rank-number">${index}</div>
 <div class="rank-info">
-<strong>${escapeHTML(rank.name)}</strong>
-<small>المستوى العسكري ${rank.level}</small>
+<strong>${rank}</strong>
+<small>المستوى العسكري ${index}</small>
 </div>
-</div>
-`).join("") || `<div class="empty">لا توجد نتائج مطابقة.</div>`;
+</div>`;
+}).join("");
 }
 
-function renderLegalList(containerId,list){
-const container = document.getElementById(containerId);
-if(!container) return;
+function filterRanks(){
+const value = document.getElementById("rankSearch").value.trim().toLowerCase();
 
-if(!list.length){
-container.innerHTML = `<div class="empty">لم تتم إضافة البيانات الأصلية بعد.</div>`;
-return;
+const filtered = ranks.filter((rank,index)=>
+rank.toLowerCase().includes(value) ||
+String(index).includes(value)
+);
+
+renderRanks(filtered);
 }
 
-container.innerHTML = list.map((item,index)=>`
+/* =========================
+   INTERNAL LAWS
+   ضع قوانينك الأصلية هنا
+========================= */
+
+const internalLaws = [
+"الالتزام بالتعليمات الصادرة عن القيادة العامة.",
+"احترام التسلسل الإداري والرتب العسكرية.",
+"المحافظة على سمعة فصيل الشرطة.",
+"عدم إساءة استخدام الصلاحيات الوظيفية.",
+"الالتزام بالزي الرسمي المعتمد.",
+"احترام المواطنين وجميع أفراد المدينة.",
+"عدم استخدام ممتلكات الفصيل لأغراض شخصية.",
+"الالتزام بالحضور والمشاركة في العمل.",
+"عدم إفشاء المعلومات الإدارية السرية.",
+"تنفيذ المهام وفق التعليمات المعتمدة.",
+"عدم انتحال رتبة أو صفة إدارية.",
+"الالتزام بقنوات التواصل الرسمية.",
+"احترام جميع أعضاء الوحدات المتخصصة.",
+"عدم تعطيل عمل الزملاء.",
+"رفع التقارير عند وقوع المخالفات.",
+"المحافظة على ممتلكات الفصيل.",
+"عدم استغلال المنصب لتحقيق مصالح شخصية.",
+"التعاون مع القيادة والإدارة.",
+"عدم نشر قرارات غير معتمدة باسم الإدارة.",
+"الالتزام بقوانين المدينة.",
+"المحافظة على الانضباط أثناء العمل.",
+"عدم تقديم معلومات إدارية مضللة.",
+"احترام خصوصية ملفات الفصيل.",
+"عدم التغيب عن المهام دون إبلاغ المسؤول.",
+"التعامل المهني مع المواطنين.",
+"الالتزام بالتحديثات الإدارية.",
+"المحافظة على النظام العام داخل الفصيل."
+];
+
+function renderInternalLaws(){
+document.getElementById("internalLaws").innerHTML =
+internalLaws.map((law,i)=>`
 <div class="legal-item">
-<strong>${escapeHTML(item.title || "البند "+(index+1))}</strong>
-<div>${escapeHTML(item.description || "")}</div>
-${item.note ? `<small>${escapeHTML(item.note)}</small>` : ""}
-</div>
-`).join("");
+<strong>القانون ${i+1}</strong>
+<br>${law}
+</div>`).join("");
 }
+
+/* =========================
+   DISCIPLINARY DATABASE
+========================= */
+
+const disciplinaryRules = [
+"اتهامات زائفة أو بلا أساس ضد مدني.",
+"إساءة استخدام الصلاحيات الوظيفية.",
+"عدم احترام التسلسل القيادي.",
+"التعامل غير المهني مع المواطنين.",
+"مخالفة التعليمات الإدارية.",
+"استعمال المركبات الرسمية بطريقة مخالفة.",
+"إفشاء معلومات داخلية.",
+"التغيب دون إبلاغ الإدارة.",
+"التدخل في مهام وحدة أخرى دون تنسيق.",
+"تقديم تقارير غير صحيحة.",
+"استغلال الرتبة لتحقيق مصالح شخصية.",
+"عدم الالتزام بالزي الرسمي.",
+"إهمال المهام الموكلة.",
+"مخالفة قوانين المدينة.",
+"نشر قرارات دون اعتماد إداري."
+];
+
+function renderDiscipline(){
+document.getElementById("disciplineList").innerHTML =
+disciplinaryRules.map((rule,i)=>`
+<div class="legal-item">
+<strong>المخالفة ${i+1}</strong>
+<br>${rule}
+</div>`).join("");
+}
+
+/* =========================
+   ARREST RULES
+========================= */
+
+const arrestRules = [
+"تحديد سبب الإجراء قبل البدء به.",
+"التأكد من وجود مخالفة تستوجب الاعتقال وفق قوانين المدينة.",
+"إبلاغ الشخص بسبب الإجراء المتخذ بحقه.",
+"التعامل باحترام وهدوء.",
+"توضيح الحقوق والإجراءات المعتمدة.",
+"تسجيل سبب الاعتقال والمدة المقررة.",
+"توثيق المخالفة عند الحاجة.",
+"الالتزام بالمدة المحددة وعدم تجاوزها."
+];
+
+function renderArrest(){
+document.getElementById("arrestList").innerHTML =
+arrestRules.map((rule,i)=>`
+<div class="legal-item">
+<strong>الإجراء ${i+1}</strong>
+<br>${rule}
+</div>`).join("");
+}
+
+/* =========================
+   MACROS DATABASE
+========================= */
+
+const macros = [
+{code:"1.1",name:"مخالفة مرورية أولى",time:20},
+{code:"1.2",name:"مخالفة مرورية ثانية",time:20},
+{code:"1.3",name:"مخالفة أنظمة المدينة",time:20},
+{code:"1.4",name:"مخالفة تعليمات عامة",time:20},
+{code:"1.5",name:"مخالفة نظامية",time:20},
+{code:"1.6",name:"مخالفة إضافية",time:20},
+{code:"1.7",name:"مخالفة إضافية",time:20},
+{code:"1.8",name:"مخالفة إضافية",time:20},
+{code:"1.9",name:"مخالفة إضافية",time:20},
+{code:"1.10",name:"مخالفة إضافية",time:20},
+
+{code:"2.1",name:"مخالفة متوسطة",time:10},
+{code:"2.2",name:"مخالفة متوسطة",time:10},
+{code:"2.3",name:"مخالفة متوسطة",time:10},
+{code:"2.4",name:"مخالفة متوسطة",time:10},
+{code:"2.5",name:"مخالفة متوسطة",time:10},
+{code:"2.6",name:"مخالفة متوسطة",time:10},
+{code:"2.7",name:"مخالفة متوسطة",time:10},
+
+{code:"3.1",name:"مخالفة جسيمة",time:5},
+{code:"3.2",name:"مخالفة جسيمة",time:5},
+{code:"3.3",name:"مخالفة جسيمة",time:5},
+{code:"3.4",name:"مخالفة جسيمة",time:5},
+{code:"3.5",name:"مخالفة جسيمة",time:5},
+{code:"3.6",name:"مخالفة جسيمة",time:5}
+];
 
 function renderMacros(list = macros){
-const container = document.getElementById("macroGrid");
-const count = document.getElementById("macroCount");
-if(!container) return;
-
-if(count) count.textContent = `عدد النتائج: ${list.length}`;
-
-if(!list.length){
-container.innerHTML = `<div class="empty">لم تتم إضافة بيانات المايكروز الأصلية بعد.</div>`;
-return;
-}
-
-container.innerHTML = list.map(item=>`
+document.getElementById("macroGrid").innerHTML =
+list.map(item=>`
 <div class="macro-card">
-<div class="macro-code">${escapeHTML(String(item.code))}</div>
-<div class="macro-name">${escapeHTML(item.name)}</div>
-<div class="macro-time">المدة: ${escapeHTML(String(item.time))}</div>
-</div>
-`).join("");
+<div class="macro-code">${item.code}</div>
+<div class="macro-name">${item.name}</div>
+<div class="macro-time">${item.time} دقيقة</div>
+</div>`).join("");
+
+document.getElementById("macroCount").textContent =
+`عدد النتائج: ${list.length}`;
 }
 
-/* حماية النصوص المعروضة */
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-})[char]);
+function filterMacros(){
+const q = document.getElementById("macroSearch").value.trim().toLowerCase();
+
+renderMacros(macros.filter(item=>
+item.code.includes(q) ||
+item.name.toLowerCase().includes(q) ||
+String(item.time).includes(q)
+));
 }
 
 /* =========================
-   التنقل بين الصفحات
+   NAVIGATION
 ========================= */
 
-function navigate(pageId){
-const target = document.getElementById(pageId);
-if(!target || !target.classList.contains("page")) return;
-
+function navigate(id){
 document.querySelectorAll(".page").forEach(page=>{
 page.classList.remove("active");
 });
 
 document.querySelectorAll(".nav-link").forEach(link=>{
-link.classList.toggle("active",link.dataset.page === pageId);
+link.classList.remove("active");
 });
 
-target.classList.add("active");
-closeMenu();
+const target = document.getElementById(id);
+if(target) target.classList.add("active");
 
-history.replaceState(null,"","#"+pageId);
+const link = document.querySelector(
+`.nav-link[data-page="${id}"]`
+);
+
+if(link) link.classList.add("active");
+
+closeMenu();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
-window.addEventListener("hashchange",()=>{
-const pageId = location.hash.replace("#","");
-if(document.getElementById(pageId)?.classList.contains("page")){
-navigate(pageId);
-}
-});
-
 /* =========================
-   القائمة الجانبية
+   MOBILE MENU
 ========================= */
 
 function toggleMenu(){
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("overlay");
-
-sidebar.classList.toggle("open");
-overlay.classList.toggle("show");
+document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("overlay").classList.toggle("show");
 }
 
 function closeMenu(){
@@ -681,197 +855,113 @@ document.getElementById("overlay").classList.remove("show");
 }
 
 /* =========================
-   البحث والتصفية
-========================= */
-
-function filterRanks(){
-const query = document.getElementById("rankSearch").value.trim().toLowerCase();
-
-const filtered = ranks.filter(rank=>
-String(rank.level).includes(query) ||
-rank.name.toLowerCase().includes(query)
-);
-
-renderRanks(filtered);
-}
-
-function filterMacros(){
-const query = document.getElementById("macroSearch").value.trim().toLowerCase();
-
-const filtered = macros.filter(item=>
-String(item.code).toLowerCase().includes(query) ||
-String(item.name).toLowerCase().includes(query) ||
-String(item.time).toLowerCase().includes(query)
-);
-
-renderMacros(filtered);
-}
-
-/* =========================
-   القائمة المنسدلة
+   ACCORDIONS
 ========================= */
 
 function toggleAccordion(element){
-const accordion = element.closest(".accordion");
-if(!accordion) return;
-
-accordion.classList.toggle("open");
+element.parentElement.classList.toggle("open");
 }
 
 /* =========================
-   البحث الشامل
+   GLOBAL SEARCH
 ========================= */
 
-function runGlobalSearch(){
-const input = document.getElementById("globalSearchInput");
-const output = document.getElementById("globalResults");
-const query = input.value.trim().toLowerCase();
+function globalSearch(){
+const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+const output = document.getElementById("searchResults");
 
-if(!query){
-output.innerHTML = `<div class="empty">اكتب كلمة للبحث في الموقع.</div>`;
+if(!q){
+output.innerHTML = "";
 return;
 }
 
-const pages = [
-{id:"home",name:"لوحة القيادة"},
-{id:"leadership",name:"القيادة والإدارة"},
-{id:"ranks",name:"الرتب العسكرية"},
-{id:"teams",name:"الفرق المتخصصة"},
-{id:"laws",name:"اللائحة الداخلية"},
-{id:"discipline",name:"القوانين التأديبية"},
-{id:"arrest",name:"قوانين الاعتقال"},
-{id:"macros",name:"المايكروز"},
-{id:"guide",name:"دليل الشرطة"},
-{id:"news",name:"الإعلانات والتحديثات"}
-];
+const results = [];
 
-const pageResults = pages.filter(page=>
-page.name.toLowerCase().includes(query)
-);
+document.querySelectorAll(".page").forEach(page=>{
+if(page.id === "search") return;
 
-const rankResults = ranks.filter(rank=>
-rank.name.toLowerCase().includes(query) ||
-String(rank.level).includes(query)
-);
+const text = page.innerText.toLowerCase();
 
-const macroResults = macros.filter(item=>
-String(item.code).toLowerCase().includes(query) ||
-String(item.name).toLowerCase().includes(query)
-);
+if(text.includes(q)){
+const heading = page.querySelector("h2,h1");
 
-let html = "";
-
-pageResults.forEach(page=>{
-html += `
-<div class="result">
-<strong>صفحة:</strong> ${escapeHTML(page.name)}
-<button class="primary-button" style="float:left;padding:6px 12px"
-onclick="navigate('${page.id}')">فتح</button>
-</div>`;
+results.push({
+id:page.id,
+title:heading ? heading.innerText : page.id
+});
+}
 });
 
-rankResults.forEach(rank=>{
-html += `
+output.innerHTML = results.length
+? results.map(item=>`
 <div class="result">
-<strong>رتبة:</strong> ${escapeHTML(rank.name)}
-— المستوى ${rank.level}
-</div>`;
-});
-
-macroResults.forEach(item=>{
-html += `
-<div class="result">
-<strong>${escapeHTML(String(item.code))}</strong>
-— ${escapeHTML(item.name)}
-</div>`;
-});
-
-output.innerHTML = html || `<div class="empty">لم يتم العثور على نتائج.</div>`;
+<strong>${item.title}</strong>
+<br>
+<button class="primary-button" onclick="navigate('${item.id}')">
+فتح القسم
+</button>
+</div>`).join("")
+: '<div class="empty">لا توجد نتائج مطابقة.</div>';
 }
 
 /* =========================
-   خلفية الجسيمات المتحركة
+   PARTICLES ANIMATION
 ========================= */
 
-(function(){
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
 
-if(!ctx) return;
-
 let particles = [];
-let width = 0;
-let height = 0;
 
-function resize(){
-const ratio = Math.min(window.devicePixelRatio || 1,2);
+function resizeCanvas(){
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 
-width = window.innerWidth;
-height = window.innerHeight;
-
-canvas.width = width * ratio;
-canvas.height = height * ratio;
-canvas.style.width = width + "px";
-canvas.style.height = height + "px";
-
-ctx.setTransform(ratio,0,0,ratio,0,0);
-
-const count = Math.min(65,Math.floor(width / 17));
-
-particles = Array.from({length:count},()=>({
-x:Math.random()*width,
-y:Math.random()*height,
-r:Math.random()*2+0.5,
-vx:(Math.random()-.5)*.35,
-vy:(Math.random()-.5)*.35,
-alpha:Math.random()*.5+.15
+particles = Array.from({length:55},()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2+0.5,
+speed:Math.random()*0.4+0.1,
+alpha:Math.random()*0.5+0.1
 }));
 }
 
-function animate(){
-ctx.clearRect(0,0,width,height);
+function drawParticles(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
 
 particles.forEach(p=>{
-p.x += p.vx;
-p.y += p.vy;
+p.y -= p.speed;
 
-if(p.x < 0 || p.x > width) p.vx *= -1;
-if(p.y < 0 || p.y > height) p.vy *= -1;
+if(p.y < 0){
+p.y = canvas.height;
+p.x = Math.random()*canvas.width;
+}
 
 ctx.beginPath();
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
 ctx.fillStyle = `rgba(255,116,23,${p.alpha})`;
 ctx.fill();
 });
 
-requestAnimationFrame(animate);
+requestAnimationFrame(drawParticles);
 }
 
-resize();
-animate();
-window.addEventListener("resize",resize);
-})();
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+drawParticles();
 
 /* =========================
-   تشغيل الموقع
+   INITIALIZATION
 ========================= */
 
-document.getElementById("currentYear").textContent =
-new Date().getFullYear();
-
 renderRanks();
-renderLegalList("internalLaws",internalLaws);
-renderLegalList("disciplineList",disciplineRules);
-renderLegalList("arrestList",arrestRules);
+renderInternalLaws();
+renderDiscipline();
+renderArrest();
 renderMacros();
 
-const initialPage = location.hash.replace("#","");
-
-if(document.getElementById(initialPage)?.classList.contains("page")){
-navigate(initialPage);
-}
 </script>
 
 </body>
   </html>
-  
+    
