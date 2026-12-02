@@ -3,1042 +3,296 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101318">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
 <title>CHICO NORTH AFRICA POLICE</title>
-
 <style>
-:root {
- --bg:#101318;
- --panel:#191e25;
- --panel2:#202630;
- --orange:#ff7900;
- --silver:#d4d9df;
- --muted:#929ba7;
- --line:#303944;
+:root{
+--o:#ff7417;--b:#1676ff;--r:#e83e52;--g:#37d99a;
+--bg:#080b12;--p:rgba(17,23,35,.9);
+--bd:rgba(255,255,255,.09);--muted:#93a0b2;--white:#f4f6fa
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-
-html{scroll-behavior:smooth}
-
-body{
- background:var(--bg);
- color:#f4f5f7;
- font-family:Arial,Tahoma,sans-serif;
- overflow-x:hidden;
-}
-
-button{font:inherit}
-
-body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:-1;
- background:
- radial-gradient(ellipse at 85% 10%,#ff790010,transparent 40%),
- linear-gradient(120deg,transparent 48%,#ffffff03 49%,transparent 50%);
- background-size:auto,80px 80px;
-}
-
-::selection{background:var(--orange);color:#111}
-
-/* INTRO */
-
-.intro{
- position:fixed;
- inset:0;
- z-index:9999;
- background:#101318;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- gap:18px;
- animation:introOut 1s ease 2.2s forwards;
-}
-
-.intro-shield{
- width:76px;
- height:86px;
- display:grid;
- place-items:center;
- border:2px solid var(--orange);
- color:var(--orange);
- clip-path:polygon(50% 0,100% 18%,90% 72%,50% 100%,10% 72%,0 18%);
- font-size:35px;
- animation:shieldPulse 1s infinite alternate;
-}
-
-.intro h2{
- letter-spacing:3px;
- font-size:16px;
-}
-
-.intro p{
- color:var(--orange);
- font-size:10px;
- letter-spacing:4px;
-}
-
-.intro-line{
- width:150px;
- height:2px;
- background:#333;
- overflow:hidden;
-}
-
-.intro-line:after{
- content:"";
- display:block;
- width:40%;
- height:100%;
- background:var(--orange);
- animation:loading 1.5s ease infinite;
-}
-
-@keyframes shieldPulse{
- from{filter:drop-shadow(0 0 2px #ff7900)}
- to{filter:drop-shadow(0 0 15px #ff7900)}
-}
-
-@keyframes loading{
- from{transform:translateX(250%)}
- to{transform:translateX(-250%)}
-}
-
-@keyframes introOut{
- to{opacity:0;visibility:hidden}
-}
-
-/* HEADER */
-
-header{
- position:sticky;
- top:0;
- z-index:1000;
- background:#11151bea;
- backdrop-filter:blur(18px);
- border-bottom:1px solid #ffffff12;
-}
-
-.header-inner{
- max-width:1250px;
- margin:auto;
- min-height:78px;
- padding:12px 25px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
-}
-
-.brand{
- display:flex;
- align-items:center;
- gap:13px;
-}
-
-.brand-icon{
- width:45px;
- height:51px;
- border:2px solid var(--orange);
- clip-path:polygon(50% 0,100% 17%,90% 70%,50% 100%,10% 70%,0 17%);
- display:grid;
- place-items:center;
- color:var(--orange);
- font-size:22px;
- filter:drop-shadow(0 0 8px #ff790055);
-}
-
-.brand-name{
- font-size:15px;
- font-weight:800;
- letter-spacing:1px;
-}
-
-.brand-sub{
- font-size:9px;
- color:var(--orange);
- letter-spacing:3px;
- margin-top:5px;
-}
-
-.nav{
- display:flex;
- align-items:center;
- gap:5px;
-}
-
-.nav button{
- border:0;
- background:transparent;
- color:#c3c8cf;
- padding:12px 11px;
- font-size:12px;
- cursor:pointer;
- transition:.3s;
- border-radius:5px;
-}
-
-.nav button:hover,
-.nav button.active{
- color:var(--orange);
- background:#ff790012;
-}
-
-.menu-toggle{
- display:none;
- border:1px solid var(--line);
- background:var(--panel);
- color:white;
- border-radius:6px;
- padding:9px 12px;
- font-size:20px;
-}
-
-/* GENERAL */
-
-.container{
- max-width:1200px;
- margin:auto;
- padding:30px 25px;
-}
-
-.page{display:none;animation:pageIn .55s ease}
+body{background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}
+button{color:inherit}
+.visual-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 15% 15%,#ff741716,transparent 40%),radial-gradient(ellipse at 85% 80%,#1676ff16,transparent 42%)}
+#particles{position:absolute;width:100%;height:100%}
+.glow{position:absolute;width:45vw;height:45vw;border-radius:50%;filter:blur(90px);opacity:.18;animation:float 17s ease-in-out infinite alternate,hue 24s linear infinite}
+.glow.one{background:#ff7417;top:-20%;right:-15%}
+.glow.two{background:#1676ff;bottom:-25%;left:-15%;animation-delay:-7s}
+.glow.three{background:#e83e52;top:40%;left:40%;width:30vw;height:30vw;animation-delay:-12s}
+@keyframes float{to{transform:translate(100px,70px) scale(1.3)}}
+@keyframes hue{to{filter:blur(90px) hue-rotate(360deg)}}
+.scan{position:absolute;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--o),var(--b),transparent);opacity:.3;animation:scan 10s linear infinite}
+@keyframes scan{from{top:-2%}to{top:102%}}
+.app{position:relative;z-index:1;min-height:100vh}
+.topbar{height:76px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;background:#080b12dc;border-bottom:1px solid var(--bd);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8b36,#a93808);box-shadow:0 0 25px #ff741744;font-size:25px}
+.brand-name{font-weight:900;font-size:15px}
+.brand-sub{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px}
+.top-actions{display:flex;align-items:center;gap:12px}
+.system-status{font-size:11px;color:var(--g)}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-left:5px;box-shadow:0 0 10px var(--g)}
+.menu-button{display:none;background:#ffffff0d;border:1px solid var(--bd);padding:10px 13px;border-radius:10px;cursor:pointer}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 76px)}
+.sidebar{padding:22px 15px;border-left:1px solid var(--bd);background:#090d1590}
+.side-label{font-size:10px;color:#697789;margin:15px 12px 13px}
+.nav-link{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin-bottom:5px;border:1px solid transparent;border-radius:11px;background:transparent;color:#aab5c4;text-align:right;cursor:pointer;transition:.25s;font-size:13px}
+.nav-link:hover{color:white;background:#ffffff08;border-color:#ffffff12;transform:translateX(-3px)}
+.nav-link.active{color:white;background:linear-gradient(100deg,#ff741725,#ff741708);border-color:#ff741744;box-shadow:inset -3px 0 var(--o)}
+.nav-icon{font-size:18px;width:23px;text-align:center}
+.sidebar-bottom{margin-top:35px;padding:15px;border:1px solid var(--bd);border-radius:12px;background:#ffffff05}
+.sidebar-bottom strong{font-size:11px;color:var(--o)}
+.sidebar-bottom p{font-size:10px;color:var(--muted);line-height:1.8;margin-top:8px}
+main{padding:25px;min-width:0}
+.page{display:none;animation:enter .4s ease}
 .page.active{display:block}
-
-@keyframes pageIn{
- from{opacity:0;transform:translateY(18px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.eyebrow{
- color:var(--orange);
- font-size:10px;
- letter-spacing:3px;
- font-weight:bold;
- margin-bottom:14px;
-}
-
-.section-heading{
- margin:45px 0 22px;
-}
-
-.section-heading h2{
- font-size:24px;
- margin-bottom:10px;
-}
-
-.section-heading h2 span{color:var(--orange)}
-
-.section-heading p{
- color:var(--muted);
- font-size:13px;
- line-height:1.9;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:16px;
-}
-
-.card{
- background:linear-gradient(145deg,#1c222b,#151a21);
- border:1px solid var(--line);
- border-radius:10px;
- padding:23px;
- text-align:right;
- color:white;
- position:relative;
- overflow:hidden;
- transition:transform .35s,border-color .35s,background .35s;
-}
-
-button.card{width:100%;cursor:pointer}
-
-.card:before{
- content:"";
- position:absolute;
- top:0;
- right:0;
- width:3px;
- height:0;
- background:var(--orange);
- transition:.4s;
-}
-
-.card:hover{
- transform:translateY(-6px);
- border-color:#ff790077;
- background:#202833;
-}
-
-.card:hover:before{height:100%}
-
-.card-icon{
- width:43px;
- height:43px;
- display:grid;
- place-items:center;
- background:#ff790014;
- border:1px solid #ff790044;
- border-radius:8px;
- color:var(--orange);
- font-size:21px;
- margin-bottom:19px;
-}
-
-.card h3{font-size:16px;margin-bottom:10px}
-.card p{font-size:12px;color:var(--muted);line-height:1.9}
-
-.arrow{
- display:inline-block;
- color:var(--orange);
- margin-top:18px;
- font-size:12px;
-}
-
-/* HERO */
-
-.hero{
- min-height:480px;
- display:flex;
- align-items:center;
- position:relative;
- overflow:hidden;
- border:1px solid #ffffff17;
- border-radius:14px;
- background:
- radial-gradient(ellipse at 75% 50%,#ff790018,transparent 48%),
- linear-gradient(110deg,#191f28,#101318);
-}
-
-.hero-content{
- position:relative;
- z-index:3;
- padding:55px;
- max-width:700px;
- animation:heroIn 1s ease both;
-}
-
-@keyframes heroIn{
- from{opacity:0;transform:translateY(30px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.hero h1{
- font-size:clamp(30px,5vw,55px);
- line-height:1.5;
- margin-bottom:18px;
-}
-
-.hero h1 span{color:var(--orange)}
-
-.hero-description{
- color:#abb3bd;
- font-size:14px;
- line-height:2.1;
- max-width:540px;
-}
-
-.hero-buttons{
- display:flex;
- gap:12px;
- flex-wrap:wrap;
- margin-top:28px;
-}
-
-.btn{
- border:1px solid var(--orange);
- background:var(--orange);
- color:#111;
- padding:13px 23px;
- border-radius:5px;
- font-weight:bold;
- font-size:12px;
- cursor:pointer;
- transition:.3s;
-}
-
-.btn:hover{
- background:transparent;
- color:var(--orange);
- transform:translateY(-3px);
-}
-
-.btn-outline{
- background:transparent;
- color:#eee;
- border-color:#56606c;
-}
-
-.btn-outline:hover{
- border-color:var(--orange);
- color:var(--orange);
-}
-
-.hero-visual{
- position:absolute;
- left:8%;
- top:50%;
- transform:translateY(-50%);
- width:230px;
- height:230px;
- display:grid;
- place-items:center;
-}
-
-.big-shield{
- width:165px;
- height:190px;
- border:2px solid #ff790077;
- clip-path:polygon(50% 0,100% 17%,90% 72%,50% 100%,10% 72%,0 17%);
- display:grid;
- place-items:center;
- color:var(--orange);
- font-size:70px;
- background:#ff790008;
- filter:drop-shadow(0 0 15px #ff790055);
- animation:floatShield 4s ease-in-out infinite;
-}
-
-.orbit{
- position:absolute;
- width:225px;
- height:225px;
- border:1px solid #ff790044;
- border-radius:50%;
- border-top-color:var(--orange);
- animation:rotate 12s linear infinite;
-}
-
-.orbit:after{
- content:"";
- position:absolute;
- top:15px;
- left:35px;
- width:8px;
- height:8px;
- background:var(--orange);
- border-radius:50%;
- box-shadow:0 0 15px var(--orange);
-}
-
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.page-heading h2{font-size:22px}
+.page-heading p{color:var(--muted);font-size:12px;margin-top:7px}
+.page-tag{color:var(--o);border:1px solid #ff741744;background:#ff741711;border-radius:30px;padding:8px 12px;font-size:10px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;min-height:275px;padding:45px 30px;display:flex;align-items:center;border:1px solid #ffffff17;border-radius:20px;background:linear-gradient(100deg,#070a11f0,#101826c9),radial-gradient(circle at 80% 50%,#ff741733,transparent 55%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#ffffff0c,transparent);transform:translateX(-100%);animation:shine 7s infinite}
+@keyframes shine{50%,100%{transform:translateX(100%)}}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.eyebrow{color:var(--o);font-size:11px;letter-spacing:2px;margin-bottom:18px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.4}
+.hero h1 span{color:var(--o);text-shadow:0 0 25px #ff741755}
+.hero p{color:#aeb9c8;line-height:2;margin-top:13px;font-size:13px}
+.hero-mark{position:absolute;left:8%;top:50%;transform:translateY(-50%);width:175px;height:175px;border-radius:50%;border:1px solid #ff741733;display:grid;place-items:center;font-size:80px;color:#ff741744;box-shadow:0 0 70px #ff741711,inset 0 0 45px #ff741711}
+.hero-mark:before,.hero-mark:after{content:"";position:absolute;inset:-15px;border:1px solid #ff741722;border-radius:50%;animation:rotate 18s linear infinite}
+.hero-mark:after{inset:-30px;border-color:#1676ff22;animation-direction:reverse}
 @keyframes rotate{to{transform:rotate(360deg)}}
-
-@keyframes floatShield{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-12px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 28px}
+.stat{padding:18px;border:1px solid var(--bd);border-radius:14px;background:var(--p);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:#ff741766}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{font-size:20px}
+.stat-number{font-size:27px;color:var(--o);font-weight:900;margin-top:13px}
+.stat-title{font-size:11px;color:var(--muted);margin-top:6px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}
+.section-title h3{font-size:16px;border-right:3px solid var(--o);padding-right:11px}
+.section-title small{font-size:10px;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick-card{padding:20px 14px;border:1px solid var(--bd);background:var(--p);border-radius:14px;cursor:pointer;text-align:right;transition:.3s}
+.quick-card:hover{transform:translateY(-5px);border-color:var(--o);box-shadow:0 12px 30px #ff741714}
+.quick-icon{font-size:26px;display:block;margin-bottom:14px}
+.quick-card h4{font-size:13px}
+.quick-card p{font-size:10px;color:var(--muted);margin-top:7px}
+.panel,.legal-group{background:var(--p);border:1px solid var(--bd);border-radius:15px;padding:19px;margin-bottom:13px}
+.panel h3,.legal-group h3{font-size:14px;color:var(--o);margin-bottom:12px}
+.panel p{font-size:12px;color:#b3bfce;line-height:2}
+.panel .sub{font-size:10px;color:var(--muted);margin-top:7px}
+.rank-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.rank-card{display:flex;align-items:center;gap:13px;background:var(--p);border:1px solid var(--bd);border-radius:13px;padding:15px;transition:.25s}
+.rank-card:hover{border-color:var(--o);transform:translateY(-3px)}
+.rank-number{width:39px;height:39px;display:grid;place-items:center;border-radius:10px;background:#ff741719;color:var(--o);font-weight:900}
+.rank-info strong{font-size:13px}
+.rank-info small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.search-box{width:100%;padding:14px 15px;margin-bottom:15px;color:white;background:#111824;border:1px solid var(--bd);border-radius:11px;outline:none;font-size:13px}
+.search-box:focus{border-color:var(--o)}
+.accordion{border:1px solid var(--bd);background:var(--p);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.accordion-head{display:flex;justify-content:space-between;align-items:center;padding:16px;cursor:pointer;font-size:13px}
+.accordion-head span:first-child{color:var(--o);font-weight:bold}
+.accordion-content{display:none;padding:0 16px 16px;color:#b4bfcd;font-size:12px;line-height:2}
+.accordion.open .accordion-content{display:block;animation:enter .25s}
+.arrow{transition:.2s;color:var(--o)}
+.accordion.open .arrow{transform:rotate(180deg)}
+.legal-warning{border:1px solid #e83e5244;background:#e83e5210;padding:14px;border-radius:11px;color:#e9b8be;font-size:11px;line-height:2;margin-bottom:15px}
+.legal-item{padding:13px;margin-bottom:9px;border:1px solid #ffffff0c;border-right:3px solid var(--o);background:#ffffff05;border-radius:9px;color:#dce4ef;font-size:12px;line-height:2}
+.legal-item strong{color:var(--o)}
+.legal-item small{display:block;color:var(--muted);margin-top:5px}
+.penalty-label{display:inline-block;color:#ff9c58;background:#ff74171c;padding:4px 9px;border-radius:6px;font-size:10px;margin-top:7px}
+.macro-tools{display:flex;gap:9px;margin-bottom:15px}
+.macro-tools input{flex:1;min-width:0}
+.macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.macro-card{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:15px;transition:.25s}
+.macro-card:hover{border-color:var(--o);transform:translateY(-3px)}
+.macro-code{color:var(--o);font-weight:900;font-size:12px}
+.macro-name{color:#edf1f7;font-size:13px;margin-top:9px;line-height:1.8}
+.macro-time{display:inline-block;margin-top:11px;padding:5px 9px;background:#1676ff18;color:#70aaff;border-radius:7px;font-size:10px}
+.macro-count{color:var(--muted);font-size:11px;margin-bottom:12px}
+.result{background:var(--p);padding:14px;border:1px solid var(--bd);border-radius:10px;font-size:12px;color:#dce4ef;margin-bottom:9px;line-height:2}
+.result strong{color:var(--o)}
+.empty{color:var(--muted);font-size:12px;padding:20px}
+footer{border-top:1px solid var(--bd);margin-top:35px;padding:24px 10px;text-align:center;color:var(--muted);font-size:10px;line-height:2.2}
+footer strong{color:var(--o);letter-spacing:1px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+.sidebar{position:fixed;top:76px;right:0;bottom:0;width:260px;z-index:30;background:#0b101a;transform:translateX(105%);transition:.3s;overflow-y:auto;box-shadow:-15px 0 40px #0008}
+.sidebar.open{transform:translateX(0)}
+.menu-button{display:block}
+.quick-grid{grid-template-columns:repeat(2,1fr)}
+.hero-mark{opacity:.3;left:-20px}
 }
-
-/* STATUS */
-
-.status-strip{
- margin-top:18px;
- padding:17px 22px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
- border:1px solid var(--line);
- border-radius:8px;
- background:#171c23;
+@media(max-width:560px){
+main{padding:15px}.topbar{padding:0 14px}
+.brand-name{font-size:12px}.brand-sub{font-size:8px}
+.system-status{font-size:9px}
+.hero{padding:35px 20px;min-height:250px}
+.hero-mark{font-size:55px;width:120px;height:120px}
+.stats{grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{padding:14px}.stat-number{font-size:23px}
+.quick-grid{gap:9px}.quick-card{padding:16px 11px}
+.rank-grid,.macro-grid{grid-template-columns:1fr}
+.page-heading h2{font-size:18px}
 }
-
-.status-item{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:11px;
- color:#b7c0cb;
-}
-
-.status-dot{
- width:8px;
- height:8px;
- background:#ff7900;
- border-radius:50%;
- box-shadow:0 0 10px #ff7900;
- animation:blink 1.5s infinite;
-}
-
-@keyframes blink{50%{opacity:.3}}
-
-/* STATISTICS */
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
- margin-top:25px;
-}
-
-.stat{
- padding:22px;
- border:1px solid var(--line);
- background:#171c23;
- border-radius:8px;
- text-align:center;
-}
-
-.stat strong{
- display:block;
- color:var(--orange);
- font-size:28px;
- margin-bottom:8px;
-}
-
-.stat span{font-size:12px;color:var(--muted)}
-
-/* PAGE TITLE */
-
-.page-title{
- padding:35px;
- border:1px solid var(--line);
- border-radius:10px;
- background:linear-gradient(110deg,#1b222c,#14181f);
- margin-bottom:28px;
- position:relative;
- overflow:hidden;
-}
-
-.page-title:after{
- content:"CHICO";
- position:absolute;
- left:15px;
- bottom:-25px;
- font-size:85px;
- font-weight:900;
- color:#ffffff06;
- pointer-events:none;
-}
-
-.page-title h1{
- color:var(--orange);
- font-size:28px;
- margin-bottom:12px;
-}
-
-.page-title p{
- color:var(--muted);
- font-size:13px;
- line-height:2;
-}
-
-/* RANKS */
-
-.rank-card{
- border-right:3px solid var(--orange);
-}
-
-.rank-number{
- color:var(--orange);
- font-size:10px;
- letter-spacing:2px;
- margin-bottom:15px;
-}
-
-.rank-card h3{font-size:17px}
-
-.rank-card p{margin-top:8px}
-
-/* INFO */
-
-.info-box{
- background:#191f27;
- border:1px solid var(--line);
- border-right:3px solid var(--orange);
- border-radius:7px;
- padding:22px;
- margin-bottom:15px;
-}
-
-.info-box h3{
- font-size:15px;
- color:var(--orange);
- margin-bottom:10px;
-}
-
-.info-box p{
- color:#b1bac5;
- font-size:13px;
- line-height:2;
-}
-
-/* FOOTER */
-
-footer{
- margin-top:65px;
- background:#0c0f13;
- border-top:1px solid var(--line);
-}
-
-.footer-inner{
- max-width:1200px;
- margin:auto;
- padding:40px 25px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
- flex-wrap:wrap;
-}
-
-.footer-title{
- color:var(--orange);
- font-weight:bold;
- font-size:14px;
- margin-bottom:10px;
-}
-
-footer p{
- color:var(--muted);
- font-size:11px;
- line-height:2;
-}
-
-/* REVEAL */
-
-.reveal{
- opacity:0;
- transform:translateY(25px);
- transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible{
- opacity:1;
- transform:translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width:850px){
- .menu-toggle{display:block}
- .nav{
-  display:none;
-  position:absolute;
-  top:78px;
-  right:0;
-  left:0;
-  background:#151a21;
-  padding:20px;
-  flex-direction:column;
-  align-items:stretch;
-  border-bottom:2px solid var(--orange);
- }
- .nav.open{display:flex}
- .nav button{text-align:right;padding:14px}
- .hero-visual{opacity:.18;left:-45px}
- .hero-content{padding:35px 25px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-@media(max-width:500px){
- .brand-name{font-size:12px}
- .brand-sub{font-size:8px}
- .container{padding:20px 15px}
- .hero{min-height:430px}
- .hero h1{font-size:32px}
- .grid{grid-template-columns:1fr 1fr;gap:10px}
- .card{padding:15px}
- .card h3{font-size:13px}
- .card p{font-size:11px}
- .card-icon{width:36px;height:36px}
- .stats{gap:8px}
- .stat{padding:15px 5px}
- .stat strong{font-size:22px}
- .stat span{font-size:10px}
- .page-title{padding:23px}
- .page-title h1{font-size:23px}
- .footer-inner{padding:30px 18px}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<!-- INTRO -->
-<div class="intro">
- <div class="intro-shield">★</div>
- <h2>CHICO POLICE</h2>
- <p>NORTH AFRICA</p>
- <div class="intro-line"></div>
+<div class="visual-bg">
+<canvas id="particles"></canvas>
+<div class="glow one"></div><div class="glow two"></div><div class="glow three"></div>
+<div class="scan"></div>
 </div>
 
-<!-- HEADER -->
-<header>
- <div class="header-inner">
-
-  <div class="brand">
-   <div class="brand-icon">★</div>
-   <div>
-    <div class="brand-name">CHICO NORTH AFRICA</div>
-    <div class="brand-sub">POLICE DEPARTMENT</div>
-   </div>
-  </div>
-
-  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-
-  <nav class="nav" id="nav">
-   <button class="active" onclick="showPage('home',this)">الرئيسية</button>
-   <button onclick="showPage('ranks',this)">الرتب</button>
-   <button onclick="showPage('laws',this)">القوانين</button>
-   <button onclick="showPage('violations',this)">المخالفات</button>
-   <button onclick="showPage('commands',this)">المايكروز</button>
-   <button onclick="showPage('rights',this)">حقوق المواطنين</button>
-   <button onclick="showPage('leadership',this)">القيادة</button>
-  </nav>
-
- </div>
+<div class="app">
+<header class="topbar">
+<div class="brand">
+<div class="brand-logo">✦</div>
+<div><div class="brand-name">CHICO POLICE</div><div class="brand-sub">NORTH AFRICA • OFFICIAL PORTAL</div></div>
+</div>
+<div class="top-actions">
+<span class="system-status"><i class="status-dot"></i>النظام متصل</span>
+<button class="menu-button" onclick="toggleMenu()">☰</button>
+</div>
 </header>
 
-<main class="container">
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="side-label">القائمة الرئيسية</div>
+<button class="nav-link active" data-page="home" onclick="navigate('home')"><span class="nav-icon">⌂</span>لوحة القيادة</button>
+<button class="nav-link" data-page="leadership" onclick="navigate('leadership')"><span class="nav-icon">🏛️</span>القيادة والإدارة</button>
+<button class="nav-link" data-page="ranks" onclick="navigate('ranks')"><span class="nav-icon">🎖️</span>الرتب العسكرية</button>
+<button class="nav-link" data-page="teams" onclick="navigate('teams')"><span class="nav-icon">🛡️</span>الفرق المتخصصة</button>
 
-<!-- HOME -->
+<div class="side-label">الأنظمة والتعليمات</div>
+<button class="nav-link" data-page="laws" onclick="navigate('laws')"><span class="nav-icon">📜</span>اللائحة الداخلية</button>
+<button class="nav-link" data-page="discipline" onclick="navigate('discipline')"><span class="nav-icon">⚖️</span>القوانين التأديبية</button>
+<button class="nav-link" data-page="arrest" onclick="navigate('arrest')"><span class="nav-icon">🤝</span>قوانين الاعتقال</button>
+<button class="nav-link" data-page="macros" onclick="navigate('macros')"><span class="nav-icon">📋</span>المايكروز</button>
+<button class="nav-link" data-page="guide" onclick="navigate('guide')"><span class="nav-icon">📖</span>دليل الشرطة</button>
+
+<div class="side-label">المعلومات</div>
+<button class="nav-link" data-page="news" onclick="navigate('news')"><span class="nav-icon">📢</span>الإعلانات والتحديثات</button>
+<button class="nav-link" data-page="search" onclick="navigate('search')"><span class="nav-icon">⌕</span>البحث في الموقع</button>
+
+<div class="sidebar-bottom">
+<strong>CHICO NORTH AFRICA</strong>
+<p>بوابة المعلومات والتنظيم الإداري لفصيل الشرطة بمدينة شيكو شمال إفريقيا.</p>
+</div>
+</aside>
+
+<main>
 <section class="page active" id="home">
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">CHICO NORTH AFRICA • POLICE DEPARTMENT</div>
+<h1>شرطة مدينة<br><span>شيكو شمال إفريقيا</span></h1>
+<p>البوابة التنظيمية لفصيل الشرطة.<br>مرجع الرتب والأنظمة والإجراءات والمعلومات الرسمية.</p>
+</div>
+<div class="hero-mark">✦</div>
+</div>
 
- <div class="hero">
-  <div class="hero-content">
-   <div class="eyebrow">OFFICIAL POLICE PORTAL</div>
+<div class="stats">
+<div class="stat"><div class="stat-top"><span>🎖️</span><span class="page-tag">RANKS</span></div><div class="stat-number">14</div><div class="stat-title">الرتب العسكرية</div></div>
+<div class="stat"><div class="stat-top"><span>🛡️</span><span class="page-tag">UNITS</span></div><div class="stat-number">04</div><div class="stat-title">الفرق المتخصصة</div></div>
+<div class="stat"><div class="stat-top"><span>📜</span><span class="page-tag">RULES</span></div><div class="stat-number">27</div><div class="stat-title">قواعد اللائحة الداخلية</div></div>
+<div class="stat"><div class="stat-top"><span>📋</span><span class="page-tag">MACROS</span></div><div class="stat-number">23</div><div class="stat-title">المخالفات في المايكروز</div></div>
+</div>
 
-   <h1>
-    شرطة مدينة شيكو
-    <span>شمال إفريقيا</span>
-   </h1>
-
-   <p class="hero-description">
-    البوابة الرسمية لفصيل الشرطة.
-    مرجع شامل للقوانين والرتب العسكرية
-    والأنظمة والتعليمات والإجراءات التنظيمية.
-   </p>
-
-   <div class="hero-buttons">
-    <button class="btn" onclick="showPage('laws')">
-     استكشف الأنظمة ←
-    </button>
-    <button class="btn btn-outline" onclick="showPage('ranks')">
-     الرتب العسكرية
-    </button>
-   </div>
-  </div>
-
-  <div class="hero-visual">
-   <div class="orbit"></div>
-   <div class="big-shield">★</div>
-  </div>
- </div>
-
- <div class="status-strip">
-  <div class="status-item">
-   <span class="status-dot"></span>
-   البوابة الرسمية للشرطة
-  </div>
-  <div class="status-item">CHICO NORTH AFRICA</div>
-  <div class="status-item">وزارة الداخلية</div>
- </div>
-
- <div class="section-heading reveal">
-  <div class="eyebrow">DEPARTMENT SERVICES</div>
-  <h2>الخدمات <span>والأقسام</span></h2>
-  <p>جميع المراجع والأنظمة في مكان واحد.</p>
- </div>
-
- <div class="grid">
-  <button class="card reveal" onclick="showPage('ranks')">
-   <div class="card-icon">★</div>
-   <h3>الرتب العسكرية</h3>
-   <p>التسلسل العسكري من الرتبة صفر إلى ثلاثة عشر.</p>
-   <span class="arrow">فتح القسم ←</span>
-  </button>
-
-  <button class="card reveal" onclick="showPage('laws')">
-   <div class="card-icon">⚖</div>
-   <h3>القوانين والأنظمة</h3>
-   <p>اللوائح والقواعد التنظيمية للشرطة.</p>
-   <span class="arrow">فتح القسم ←</span>
-  </button>
-
-  <button class="card reveal" onclick="showPage('violations')">
-   <div class="card-icon">▣</div>
-   <h3>المخالفات والعقوبات</h3>
-   <p>التصنيفات التأديبية والإجراءات.</p>
-   <span class="arrow">فتح القسم ←</span>
-  </button>
-
-  <button class="card reveal" onclick="showPage('commands')">
-   <div class="card-icon">⌘</div>
-   <h3>المايكروز الشرطية</h3>
-   <p>الأوامر والتنويهات والتعليمات.</p>
-   <span class="arrow">فتح القسم ←</span>
-  </button>
-
-  <button class="card reveal" onclick="showPage('rights')">
-   <div class="card-icon">♙</div>
-   <h3>حقوق المواطنين</h3>
-   <p>الحقوق أثناء الإجراءات الشرطية.</p>
-   <span class="arrow">فتح القسم ←</span>
-  </button>
-
-  <button class="card reveal" onclick="showPage('leadership')">
-   <div class="card-icon">♛</div>
-   <h3>القيادة والإدارة</h3>
-   <p>الهيكل الإداري والقيادي للفصيل.</p>
-   <span class="arrow">فتح القسم ←</span>
-  </button>
- </div>
-
- <div class="section-heading reveal">
-  <div class="eyebrow">ORGANIZATIONAL IDENTITY</div>
-  <h2>الهوية <span>المؤسسية</span></h2>
- </div>
-
- <div class="stats reveal">
-  <div class="stat">
-   <strong>14</strong>
-   <span>رتبة عسكرية</span>
-  </div>
-  <div class="stat">
-   <strong>06</strong>
-   <span>أقسام رئيسية</span>
-  </div>
-  <div class="stat">
-   <strong>01</strong>
-   <span>بوابة رسمية</span>
-  </div>
- </div>
-
- <div class="info-box reveal" style="margin-top:25px">
-  <h3>الجهة الحكومية</h3>
-  <p>وزارة الداخلية — حكومة مدينة شيكو شمال إفريقيا.</p>
- </div>
-
+<div class="section-title"><h3>الوصول السريع</h3><small>QUICK ACCESS</small></div>
+<div class="quick-grid">
+<div class="quick-card" onclick="navigate('laws')"><span class="quick-icon">📜</span><h4>اللائحة الداخلية</h4><p>قوانين العمل والانضباط</p></div>
+<div class="quick-card" onclick="navigate('discipline')"><span class="quick-icon">⚖️</span><h4>القوانين التأديبية</h4><p>المخالفات والعقوبات</p></div>
+<div class="quick-card" onclick="navigate('arrest')"><span class="quick-icon">🤝</span><h4>قوانين الاعتقال</h4><p>إجراءات الاعتقال الثمانية</p></div>
+<div class="quick-card" onclick="navigate('macros')"><span class="quick-icon">📋</span><h4>المايكروز</h4><p>البحث عن المخالفات ومددها</p></div>
+</div>
+<div class="section-title"><h3>الجهة المشرفة</h3><small>ADMINISTRATION</small></div>
+<div class="panel"><h3>حكومة مدينة شيكو</h3><p>وزارة الداخلية</p><p class="sub">الجهة المؤسسة والمشرفة على فصيل الشرطة.</p></div>
 </section>
 
-<!-- RANKS -->
-<section class="page" id="ranks">
- <div class="page-title">
-  <div class="eyebrow">MILITARY STRUCTURE</div>
-  <h1>الرتب العسكرية</h1>
-  <p>التسلسل العسكري الرسمي لشرطة مدينة شيكو شمال إفريقيا.</p>
- </div>
-
- <div class="grid" id="rankGrid"></div>
-</section>
-
-<!-- LAWS -->
-<section class="page" id="laws">
- <div class="page-title">
-  <div class="eyebrow">POLICE REGULATIONS</div>
-  <h1>القوانين والأنظمة</h1>
-  <p>المرجع التنظيمي والتأديبي لأفراد الشرطة.</p>
- </div>
-
- <div class="info-box">
-  <h3>القوانين التأديبية</h3>
-  <p>تُستخدم هذه اللوائح لتنظيم سلوك أفراد الشرطة وتحديد المسؤوليات والمخالفات.</p>
- </div>
-
- <div class="info-box">
-  <h3>التعليمات العسكرية</h3>
-  <p>يلتزم الأفراد بالتعليمات الرسمية الصادرة عن القيادة وفق التسلسل الإداري.</p>
- </div>
-
- <div class="info-box">
-  <h3>السلوك المهني</h3>
-  <p>احترام المواطنين والزملاء والمحافظة على الانضباط والاحترافية.</p>
- </div>
-
- <div class="info-box">
-  <h3>استخدام الصلاحيات</h3>
-  <p>يجب استخدام الصلاحيات الوظيفية وفق القوانين المعتمدة وعدم إساءة استعمال السلطة.</p>
- </div>
-</section>
-
-<!-- VIOLATIONS -->
-<section class="page" id="violations">
- <div class="page-title">
-  <div class="eyebrow">DISCIPLINARY SYSTEM</div>
-  <h1>المخالفات والعقوبات</h1>
-  <p>التصنيف التأديبي للمخالفات داخل فصيل الشرطة.</p>
- </div>
-
- <div class="grid">
-  <div class="card">
-   <div class="card-icon">Ⅰ</div>
-   <h3>الجنحة</h3>
-   <p>تصنيف المخالفات البسيطة والأقل من حيث مستوى العقوبة.</p>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">Ⅱ</div>
-   <h3>الانتهاك</h3>
-   <p>تصنيف المخالفات متوسطة المستوى.</p>
-  </div>
-
-  <div class="card">
-   <div class="card-icon">Ⅲ</div>
-   <h3>الجناية</h3>
-   <p>تصنيف المخالفات الأعلى من حيث مستوى الخطورة.</p>
-  </div>
- </div>
-</section>
-
-<!-- COMMANDS -->
-<section class="page" id="commands">
- <div class="page-title">
-  <div class="eyebrow">POLICE COMMUNICATION</div>
-  <h1>المايكروز والأوامر</h1>
-  <p>مرجع التواصل والتعليمات الشرطية داخل المدينة.</p>
- </div>
-
- <div class="info-box">
-  <h3>التحذيرات المباشرة</h3>
-  <p>الأوامر المباشرة التي توجه للمواطن لضمان الامتثال للتعليمات.</p>
- </div>
-
- <div class="info-box">
-  <h3>التنويهات</h3>
-  <p>رسائل توضيحية وتنظيمية أثناء التعامل مع المواطنين.</p>
- </div>
-
- <div class="info-box">
-  <h3>حقوق المواطن أثناء الاعتقال</h3>
-  <p>الإجراءات والحقوق الواجب مراعاتها أثناء عملية الاعتقال.</p>
- </div>
-</section>
-
-<!-- RIGHTS -->
-<section class="page" id="rights">
- <div class="page-title">
-  <div class="eyebrow">CITIZEN RIGHTS</div>
-  <h1>حقوق المواطنين</h1>
-  <p>الضوابط المنظمة للتعامل مع المواطنين أثناء الإجراءات الشرطية.</p>
- </div>
-
- <div class="info-box">
-  <h3>الاحترام والكرامة</h3>
-  <p>يجب التعامل مع المواطنين باحترام ومهنية.</p>
- </div>
-
- <div class="info-box">
-  <h3>معرفة سبب الإجراء</h3>
-  <p>يحق للمواطن معرفة سبب الإجراء المتخذ بحقه وفق النظام المعتمد.</p>
- </div>
-
- <div class="info-box">
-  <h3>الإجراءات النظامية</h3>
-  <p>يجب الالتزام بالإجراءات المعتمدة عند تنفيذ المهام الشرطية.</p>
- </div>
-</section>
-
-<!-- LEADERSHIP -->
 <section class="page" id="leadership">
- <div class="page-title">
-  <div class="eyebrow">COMMAND & MANAGEMENT</div>
-  <h1>القيادة والإدارة</h1>
-  <p>الهيكل الإداري والقيادي لشرطة مدينة شيكو شمال إفريقيا.</p>
- </div>
-
- <div class="info-box">
-  <h3>وزارة الداخلية</h3>
-  <p>الجهة الحكومية المشرفة على شؤون الشرطة.</p>
- </div>
-
- <div class="info-box">
-  <h3>قيادة الشرطة</h3>
-  <p>مسؤولة عن الإشراف العام وإدارة الفصيل وتنظيم شؤونه.</p>
- </div>
-
- <div class="info-box">
-  <h3>الإدارة الميدانية</h3>
-  <p>تنظيم المهام والإشراف على تنفيذ التعليمات.</p>
- </div>
+<div class="page-heading"><div><h2>القيادة والإدارة</h2><p>الهيكل الإداري والتنظيمي للشرطة</p></div><span class="page-tag">COMMAND</span></div>
+<div class="panel"><h3>الجهة المؤسسة</h3><p>حكومة مدينة شيكو – وزارة الداخلية.</p></div>
+<div class="panel"><h3>القيادة العامة</h3><p>سيتم إدراج أسماء ومناصب القيادة بعد اعتمادها.</p></div>
+<div class="panel"><h3>الإدارة والتنظيم</h3><p>قسم مخصص للهيكل الإداري والمسؤوليات الرسمية.</p></div>
 </section>
 
-</main>
+<section class="page" id="ranks">
+<div class="page-heading"><div><h2>الرتب العسكرية</h2><p>التسلسل العسكري من المستوى 0 إلى 13</p></div><span class="page-tag">MILITARY RANKS</span></div>
+<input class="search-box" id="rankSearch" placeholder="ابحث عن رتبة..." oninput="filterRanks()">
+<div class="rank-grid" id="rankGrid"></div>
+</section>
 
-<footer>
- <div class="footer-inner">
-  <div>
-   <div class="footer-title">CHICO NORTH AFRICA POLICE</div>
-   <p>شرطة مدينة شيكو شمال إفريقيا</p>
-   <p>البوابة التنظيمية الرسمية للفصيل</p>
-  </div>
-  <div>
-   <div class="footer-title">GOVERNMENT</div>
-   <p>وزارة الداخلية</p>
-   <p>حكومة مدينة شيكو</p>
-  </div>
-  <div>
-   <p>OFFICIAL POLICE PORTAL</p>
-   <p>© CHICO NORTH AFRICA</p>
-  </div>
- </div>
-</footer>
+<section class="page" id="teams">
+<div class="page-heading"><div><h2>الفرق المتخصصة</h2><p>الوحدات التابعة لفصيل الشرطة</p></div><span class="page-tag">SPECIAL UNITS</span></div>
+<div class="panel"><h3>PPU</h3><p>وحدة متخصصة تابعة لفصيل الشرطة. تضاف المهام الرسمية بعد اعتمادها.</p></div>
+<div class="panel"><h3>FPU</h3><p>قسم مخصص لتعريف الوحدة واختصاصاتها.</p></div>
+<div class="panel"><h3>SWAT</h3><p>قسم مخصص لتعريف الوحدة واختصاصاتها.</p></div>
+<div class="panel"><h3>SRT</h3><p>قسم مخصص لتعريف الوحدة واختصاصاتها.</p></div>
+</section>
 
-<script>
+<!-- INTERNAL LAWS -->
+<section class="page" id="laws">
+<div class="page-heading"><div><h2>اللائحة الداخلية</h2><p>القوانين والأنظمة الداخلية لفصيل شرطة شيكو</p></div><span class="page-tag">INTERNAL LAWS</span></div>
+<div class="legal-warning">يجب على جميع أفراد الشرطة الالتزام باللوائح والتعليمات. نحرص على تطبيق القوانين لضمان سير العمل داخل الفصيل.</div>
+<div class="legal-group">
+<h3>📜 لائحة القوانين والأنظمة الداخلية</h3>
+<div id="internalLaws"></div>
+</div>
+<div class="panel"><h3>الجهة المشرفة</h3><p>حكومة مدينة شيكو – وزارة الداخلية.</p></div>
+</section>
 
-// الرتب العسكرية من 0 إلى 13
-const ranks = [
- "مجند",
- "عسكري",
- "عريف",
- "رقيب",
- "رقيب أول",
- "ملازم",
- "نقيب",
- "رائد",
- "عقيد",
- "عميد",
- "لواء",
- "فريق",
- "فريق أول",
- "مشير"
-];
+<!-- DISCIPLINARY -->
+<section class="page" id="discipline">
+<div class="page-heading"><div><h2>القوانين التأديبية</h2><p>المخالفات التأديبية والعقوبات المقررة</p></div><span class="page-tag">DISCIPLINARY</span></div>
+<div class="legal-warning">تُطبق العقوبات وفق لائحة فصيل الشرطة وقوانين الدولة. كل تحذيرين يعادلان توبيخاً واحداً، وثلاثة توبيخات تعني الإزالة من منصب ضابط الشرطة.</div>
+<div id="disciplineList"></div>
+</section>
 
-const rankGrid = document.getElementById("rankGrid");
+<!-- ARREST -->
+<section class="page" id="arrest">
+<div class="page-heading"><div><h2>قوانين الاعتقال</h2><p>الإجراءات التنظيمية لتوثيق الاعتقال وإبلاغ أسبابه</p></div><span class="page-tag">ARREST RULES</span></div>
+<div class="legal-warning">يجب توثيق المخالفة وبيان سبب الاعتقال للموقوف، والالتزام بالإجراءات المعتمدة داخل المدينة.</div>
+<div class="legal-group">
+<h3>📖 إجراءات الاعتقال</h3>
+<div id="arrestList"></div>
+</div>
+</section>
 
-ranks.forEach((rank,index)=>{
- const card = document.createElement("div");
- card.className = "card rank-card reveal";
+<!-- MACROS -->
+<section class="page" id="macros">
+<div class="page-heading"><div><h2>جدول المايكروز</h2><p>قائمة المخالفات ومدد العقوبات المحددة</p></div><span class="page-tag">MACROS DATABASE</span></div>
+<div class="macro-tools">
+<input class="search-box" id="macroSearch" placeholder="ابحث برقم المخالفة أو اسمها..." oninput="filterMacros()">
+</div>
+<div class="macro-count" id="macroCount"></div>
+<div class="macro-grid" id="macroGrid"></div>
+</section>
 
- const number = document.createElement("div");
- number.className = "rank-number";
- number.textContent = "MILITARY RANK / " + index;
+<!-- GUIDE -->
+<section class="page" id="guide">
+<div class="page-heading"><div><h2>دليل الشرطة</h2><p>الإرشادات والتنظيم الداخلي</p></div><span class="page-tag">POLICE GUIDE</span></div>
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)"><span>التحذيرات المباشرة</span><span class="arrow">⌄</span></div>
+<div class="accordion-content">يجب توضيح سبب التحذير للمواطن بطريقة واضحة ومحترمة، وفق قوانين المدينة.</div>
+</div>
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)"><span>التنويهات</span><span class="arrow">⌄</span></div>
+<div class="accordion-content">تُستخدم التنويهات لإيصال التعليمات والمعلومات التنظيمية بوضوح.</div>
+</div>
+<div class="accordion">
+<div class="accordion-head" onclick="toggleAccordion(this)"><span>حقوق المواطن أثناء الاعتقال</span><span class="arrow">⌄</span></div>
+<div class="accordion-content">يجب إبلاغ المواطن بسبب الاعتقال وقراءة الحقوق المقررة له وفق قوانين المدينة.</div>
+</div>
+<div class="panel"><h3>دليل المايكروز</h3><p>يمكن الرجوع إلى صفحة المايكروز للبحث عن رقم المخالفة ومدتها.</p><p class="sub">تُعرض المدد كما وردت في اللائحة المقدمة.</p></div>
+</section>
 
- const title = document.createElement("h3");
- title.textContent = rank;
-
- const description = document.createElement("p");
- description.textContent = "الرتبة العسكرية رقم " + index;
-
- card.append(number,title,description);
- rankGrid.appendChild(card);
-});
-
-// التنقل بين الصفحات
-function showPage(id,button){
-
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
- });
-
- const selected = document.getElementById(id);
-
- if(selected){
-  selected.classList.add("active");
- }
-
- document.querySelectorAll(".nav button").forEach(btn=>{
-  btn.classList.remove("active");
- });
-
- if(button){
-  button.classList.add("active");
- }else{
-  const navButton = [...document.querySe
+<!-- NEWS -->
+<section class="page" id="news">
+<div class="page-heading"><div><h
