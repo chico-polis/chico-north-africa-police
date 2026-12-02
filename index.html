@@ -6,123 +6,283 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
 <title>CHICO NORTH AFRICA POLICE</title>
+
 <style>
 :root{
---o:#ff7417;--b:#1676ff;--r:#e83e52;--g:#37d99a;
---bg:#080b12;--p:rgba(17,23,35,.9);
---bd:rgba(255,255,255,.09);--muted:#93a0b2;--white:#f4f6fa
+--o:#ff7417;
+--b:#1676ff;
+--r:#e83e52;
+--g:#37d99a;
+--bg:#080b12;
+--p:rgba(17,23,35,.92);
+--bd:rgba(255,255,255,.09);
+--muted:#93a0b2;
+--white:#f4f6fa
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+body{
+background:var(--bg);color:var(--white);
+font-family:Arial,Tahoma,sans-serif;
+min-height:100vh;overflow-x:hidden
+}
 button,input{font:inherit}
 button{color:inherit}
-.visual-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 15% 15%,#ff741716,transparent 40%),radial-gradient(ellipse at 85% 80%,#1676ff16,transparent 42%)}
+.visual-bg{
+position:fixed;inset:0;z-index:0;
+pointer-events:none;overflow:hidden;
+background:
+radial-gradient(ellipse at 15% 15%,#ff741716,transparent 40%),
+radial-gradient(ellipse at 85% 80%,#1676ff16,transparent 42%)
+}
 #particles{position:absolute;width:100%;height:100%}
-.glow{position:absolute;width:45vw;height:45vw;border-radius:50%;filter:blur(90px);opacity:.18;animation:float 17s ease-in-out infinite alternate,hue 24s linear infinite}
+.glow{
+position:absolute;width:45vw;height:45vw;
+border-radius:50%;filter:blur(90px);
+opacity:.18;animation:float 17s ease-in-out infinite alternate,hue 24s linear infinite
+}
 .glow.one{background:#ff7417;top:-20%;right:-15%}
 .glow.two{background:#1676ff;bottom:-25%;left:-15%;animation-delay:-7s}
 .glow.three{background:#e83e52;top:40%;left:40%;width:30vw;height:30vw;animation-delay:-12s}
 @keyframes float{to{transform:translate(100px,70px) scale(1.3)}}
 @keyframes hue{to{filter:blur(90px) hue-rotate(360deg)}}
-.scan{position:absolute;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--o),var(--b),transparent);opacity:.3;animation:scan 10s linear infinite}
+.scan{
+position:absolute;left:0;width:100%;height:2px;
+background:linear-gradient(90deg,transparent,var(--o),var(--b),transparent);
+opacity:.3;animation:scan 10s linear infinite
+}
 @keyframes scan{from{top:-2%}to{top:102%}}
 .app{position:relative;z-index:1;min-height:100vh}
-.topbar{height:76px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;background:#080b12dc;border-bottom:1px solid var(--bd);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.topbar{
+height:76px;padding:0 25px;display:flex;
+align-items:center;justify-content:space-between;
+background:#080b12dc;border-bottom:1px solid var(--bd);
+backdrop-filter:blur(18px);position:sticky;top:0;z-index:50
+}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8b36,#a93808);box-shadow:0 0 25px #ff741744;font-size:25px}
+.brand-logo{
+width:46px;height:46px;border-radius:13px;
+display:grid;place-items:center;
+background:linear-gradient(145deg,#ff8b36,#a93808);
+box-shadow:0 0 25px #ff741744;font-size:25px
+}
 .brand-name{font-weight:900;font-size:15px}
 .brand-sub{font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:1px}
 .top-actions{display:flex;align-items:center;gap:12px}
 .system-status{font-size:11px;color:var(--g)}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-left:5px;box-shadow:0 0 10px var(--g)}
-.menu-button{display:none;background:#ffffff0d;border:1px solid var(--bd);padding:10px 13px;border-radius:10px;cursor:pointer}
-.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 76px)}
-.sidebar{padding:22px 15px;border-left:1px solid var(--bd);background:#090d1590}
+.status-dot{
+display:inline-block;width:7px;height:7px;border-radius:50%;
+background:var(--g);margin-left:5px;box-shadow:0 0 10px var(--g)
+}
+.menu-button{
+display:none;background:#ffffff0d;border:1px solid var(--bd);
+padding:10px 13px;border-radius:10px;cursor:pointer
+}
+.layout{
+max-width:1500px;margin:auto;display:grid;
+grid-template-columns:245px minmax(0,1fr);
+min-height:calc(100vh - 76px)
+}
+.sidebar{
+padding:22px 15px;border-left:1px solid var(--bd);
+background:#090d1590
+}
 .side-label{font-size:10px;color:#697789;margin:15px 12px 13px}
-.nav-link{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin-bottom:5px;border:1px solid transparent;border-radius:11px;background:transparent;color:#aab5c4;text-align:right;cursor:pointer;transition:.25s;font-size:13px}
-.nav-link:hover{color:white;background:#ffffff08;border-color:#ffffff12;transform:translateX(-3px)}
-.nav-link.active{color:white;background:linear-gradient(100deg,#ff741725,#ff741708);border-color:#ff741744;box-shadow:inset -3px 0 var(--o)}
+.nav-link{
+display:flex;align-items:center;gap:12px;width:100%;
+padding:13px 14px;margin-bottom:5px;
+border:1px solid transparent;border-radius:11px;
+background:transparent;color:#aab5c4;text-align:right;
+cursor:pointer;transition:.25s;font-size:13px
+}
+.nav-link:hover{
+color:white;background:#ffffff08;border-color:#ffffff12;
+transform:translateX(-3px)
+}
+.nav-link.active{
+color:white;background:linear-gradient(100deg,#ff741725,#ff741708);
+border-color:#ff741744;box-shadow:inset -3px 0 var(--o)
+}
 .nav-icon{font-size:18px;width:23px;text-align:center}
-.sidebar-bottom{margin-top:35px;padding:15px;border:1px solid var(--bd);border-radius:12px;background:#ffffff05}
+.sidebar-bottom{
+margin-top:35px;padding:15px;border:1px solid var(--bd);
+border-radius:12px;background:#ffffff05
+}
 .sidebar-bottom strong{font-size:11px;color:var(--o)}
 .sidebar-bottom p{font-size:10px;color:var(--muted);line-height:1.8;margin-top:8px}
 main{padding:25px;min-width:0}
 .page{display:none;animation:enter .4s ease}
 .page.active{display:block}
-@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+@keyframes enter{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+.page-heading{
+display:flex;justify-content:space-between;
+align-items:center;gap:15px;margin-bottom:22px
+}
 .page-heading h2{font-size:22px}
 .page-heading p{color:var(--muted);font-size:12px;margin-top:7px}
-.page-tag{color:var(--o);border:1px solid #ff741744;background:#ff741711;border-radius:30px;padding:8px 12px;font-size:10px;white-space:nowrap}
-.hero{position:relative;overflow:hidden;min-height:275px;padding:45px 30px;display:flex;align-items:center;border:1px solid #ffffff17;border-radius:20px;background:linear-gradient(100deg,#070a11f0,#101826c9),radial-gradient(circle at 80% 50%,#ff741733,transparent 55%)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#ffffff0c,transparent);transform:translateX(-100%);animation:shine 7s infinite}
+.page-tag{
+color:var(--o);border:1px solid #ff741744;
+background:#ff741711;border-radius:30px;
+padding:8px 12px;font-size:10px;white-space:nowrap
+}
+.hero{
+position:relative;overflow:hidden;min-height:275px;
+padding:45px 30px;display:flex;align-items:center;
+border:1px solid #ffffff17;border-radius:20px;
+background:linear-gradient(100deg,#070a11f0,#101826c9),
+radial-gradient(circle at 80% 50%,#ff741733,transparent 55%)
+}
+.hero:after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(110deg,transparent,#ffffff0c,transparent);
+transform:translateX(-100%);animation:shine 7s infinite
+}
 @keyframes shine{50%,100%{transform:translateX(100%)}}
 .hero-content{position:relative;z-index:2;max-width:650px}
 .eyebrow{color:var(--o);font-size:11px;letter-spacing:2px;margin-bottom:18px}
 .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.4}
 .hero h1 span{color:var(--o);text-shadow:0 0 25px #ff741755}
 .hero p{color:#aeb9c8;line-height:2;margin-top:13px;font-size:13px}
-.hero-mark{position:absolute;left:8%;top:50%;transform:translateY(-50%);width:175px;height:175px;border-radius:50%;border:1px solid #ff741733;display:grid;place-items:center;font-size:80px;color:#ff741744;box-shadow:0 0 70px #ff741711,inset 0 0 45px #ff741711}
-.hero-mark:before,.hero-mark:after{content:"";position:absolute;inset:-15px;border:1px solid #ff741722;border-radius:50%;animation:rotate 18s linear infinite}
+.hero-mark{
+position:absolute;left:8%;top:50%;transform:translateY(-50%);
+width:175px;height:175px;border-radius:50%;
+border:1px solid #ff741733;display:grid;place-items:center;
+font-size:80px;color:#ff741744;box-shadow:0 0 70px #ff741711,inset 0 0 45px #ff741711
+}
+.hero-mark:before,.hero-mark:after{
+content:"";position:absolute;inset:-15px;
+border:1px solid #ff741722;border-radius:50%;
+animation:rotate 18s linear infinite
+}
 .hero-mark:after{inset:-30px;border-color:#1676ff22;animation-direction:reverse}
 @keyframes rotate{to{transform:rotate(360deg)}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 28px}
-.stat{padding:18px;border:1px solid var(--bd);border-radius:14px;background:var(--p);transition:.3s}
+.stat{
+padding:18px;border:1px solid var(--bd);
+border-radius:14px;background:var(--p);transition:.3s
+}
 .stat:hover{transform:translateY(-4px);border-color:#ff741766}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{font-size:20px}
 .stat-number{font-size:27px;color:var(--o);font-weight:900;margin-top:13px}
 .stat-title{font-size:11px;color:var(--muted);margin-top:6px}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}
 .section-title h3{font-size:16px;border-right:3px solid var(--o);padding-right:11px}
 .section-title small{font-size:10px;color:var(--muted)}
 .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.quick-card{padding:20px 14px;border:1px solid var(--bd);background:var(--p);border-radius:14px;cursor:pointer;text-align:right;transition:.3s}
-.quick-card:hover{transform:translateY(-5px);border-color:var(--o);box-shadow:0 12px 30px #ff741714}
+.quick-card{
+padding:20px 14px;border:1px solid var(--bd);
+background:var(--p);border-radius:14px;cursor:pointer;
+text-align:right;transition:.3s
+}
+.quick-card:hover{
+transform:translateY(-5px);border-color:var(--o);
+box-shadow:0 12px 30px #ff741714
+}
 .quick-icon{font-size:26px;display:block;margin-bottom:14px}
 .quick-card h4{font-size:13px}
 .quick-card p{font-size:10px;color:var(--muted);margin-top:7px}
-.panel,.legal-group{background:var(--p);border:1px solid var(--bd);border-radius:15px;padding:19px;margin-bottom:13px}
+.panel,.legal-group{
+background:var(--p);border:1px solid var(--bd);
+border-radius:15px;padding:19px;margin-bottom:13px
+}
 .panel h3,.legal-group h3{font-size:14px;color:var(--o);margin-bottom:12px}
 .panel p{font-size:12px;color:#b3bfce;line-height:2}
 .panel .sub{font-size:10px;color:var(--muted);margin-top:7px}
 .rank-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.rank-card{display:flex;align-items:center;gap:13px;background:var(--p);border:1px solid var(--bd);border-radius:13px;padding:15px;transition:.25s}
+.rank-card{
+display:flex;align-items:center;gap:13px;
+background:var(--p);border:1px solid var(--bd);
+border-radius:13px;padding:15px;transition:.25s
+}
 .rank-card:hover{border-color:var(--o);transform:translateY(-3px)}
-.rank-number{width:39px;height:39px;display:grid;place-items:center;border-radius:10px;background:#ff741719;color:var(--o);font-weight:900}
+.rank-number{
+width:39px;height:39px;display:grid;place-items:center;
+border-radius:10px;background:#ff741719;color:var(--o);font-weight:900
+}
 .rank-info strong{font-size:13px}
 .rank-info small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.search-box{width:100%;padding:14px 15px;margin-bottom:15px;color:white;background:#111824;border:1px solid var(--bd);border-radius:11px;outline:none;font-size:13px}
+.search-box{
+width:100%;padding:14px 15px;margin-bottom:15px;
+color:white;background:#111824;border:1px solid var(--bd);
+border-radius:11px;outline:none;font-size:13px
+}
 .search-box:focus{border-color:var(--o)}
-.accordion{border:1px solid var(--bd);background:var(--p);border-radius:12px;margin-bottom:10px;overflow:hidden}
-.accordion-head{display:flex;justify-content:space-between;align-items:center;padding:16px;cursor:pointer;font-size:13px}
+.accordion{
+border:1px solid var(--bd);background:var(--p);
+border-radius:12px;margin-bottom:10px;overflow:hidden
+}
+.accordion-head{
+display:flex;justify-content:space-between;align-items:center;
+padding:16px;cursor:pointer;font-size:13px
+}
 .accordion-head span:first-child{color:var(--o);font-weight:bold}
-.accordion-content{display:none;padding:0 16px 16px;color:#b4bfcd;font-size:12px;line-height:2}
+.accordion-content{
+display:none;padding:0 16px 16px;color:#b4bfcd;
+font-size:12px;line-height:2
+}
 .accordion.open .accordion-content{display:block;animation:enter .25s}
 .arrow{transition:.2s;color:var(--o)}
 .accordion.open .arrow{transform:rotate(180deg)}
-.legal-warning{border:1px solid #e83e5244;background:#e83e5210;padding:14px;border-radius:11px;color:#e9b8be;font-size:11px;line-height:2;margin-bottom:15px}
-.legal-item{padding:13px;margin-bottom:9px;border:1px solid #ffffff0c;border-right:3px solid var(--o);background:#ffffff05;border-radius:9px;color:#dce4ef;font-size:12px;line-height:2}
+.legal-warning{
+border:1px solid #e83e5244;background:#e83e5210;
+padding:14px;border-radius:11px;color:#e9b8be;
+font-size:11px;line-height:2;margin-bottom:15px
+}
+.legal-item{
+padding:13px;margin-bottom:9px;border:1px solid #ffffff0c;
+border-right:3px solid var(--o);background:#ffffff05;
+border-radius:9px;color:#dce4ef;font-size:12px;line-height:2
+}
 .legal-item strong{color:var(--o)}
 .legal-item small{display:block;color:var(--muted);margin-top:5px}
-.penalty-label{display:inline-block;color:#ff9c58;background:#ff74171c;padding:4px 9px;border-radius:6px;font-size:10px;margin-top:7px}
 .macro-tools{display:flex;gap:9px;margin-bottom:15px}
 .macro-tools input{flex:1;min-width:0}
 .macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.macro-card{background:var(--p);border:1px solid var(--bd);border-radius:12px;padding:15px;transition:.25s}
+.macro-card{
+background:var(--p);border:1px solid var(--bd);
+border-radius:12px;padding:15px;transition:.25s
+}
 .macro-card:hover{border-color:var(--o);transform:translateY(-3px)}
 .macro-code{color:var(--o);font-weight:900;font-size:12px}
 .macro-name{color:#edf1f7;font-size:13px;margin-top:9px;line-height:1.8}
-.macro-time{display:inline-block;margin-top:11px;padding:5px 9px;background:#1676ff18;color:#70aaff;border-radius:7px;font-size:10px}
+.macro-time{
+display:inline-block;margin-top:11px;padding:5px 9px;
+background:#1676ff18;color:#70aaff;border-radius:7px;font-size:10px
+}
 .macro-count{color:var(--muted);font-size:11px;margin-bottom:12px}
-.result{background:var(--p);padding:14px;border:1px solid var(--bd);border-radius:10px;font-size:12px;color:#dce4ef;margin-bottom:9px;line-height:2}
+.result{
+background:var(--p);padding:14px;border:1px solid var(--bd);
+border-radius:10px;font-size:12px;color:#dce4ef;margin-bottom:9px;line-height:2
+}
 .result strong{color:var(--o)}
-.empty{color:var(--muted);font-size:12px;padding:20px}
-footer{border-top:1px solid var(--bd);margin-top:35px;padding:24px 10px;text-align:center;color:var(--muted);font-size:10px;line-height:2.2}
+.empty{color:var(--muted);font-size:12px;padding:20px;text-align:center}
+.primary-button{
+background:linear-gradient(120deg,#ff8a36,#d84d08);
+border:0;border-radius:9px;padding:11px 17px;
+cursor:pointer;font-weight:bold
+}
+.primary-button:hover{filter:brightness(1.15)}
+footer{
+border-top:1px solid var(--bd);margin-top:35px;
+padding:24px 10px;text-align:center;color:var(--muted);
+font-size:10px;line-height:2.2
+}
 footer strong{color:var(--o);letter-spacing:1px}
+#overlay{
+display:none;position:fixed;inset:76px 0 0;
+background:#0008;z-index:25
+}
+#overlay.show{display:block}
 @media(max-width:900px){
 .layout{grid-template-columns:1fr}
-.sidebar{position:fixed;top:76px;right:0;bottom:0;width:260px;z-index:30;background:#0b101a;transform:translateX(105%);transition:.3s;overflow-y:auto;box-shadow:-15px 0 40px #0008}
+.sidebar{
+position:fixed;top:76px;right:0;bottom:0;width:260px;
+z-index:30;background:#0b101a;
+transform:translateX(105%);transition:.3s;
+overflow-y:auto;box-shadow:-15px 0 40px #0008
+}
 .sidebar.open{transform:translateX(0)}
 .menu-button{display:block}
 .quick-grid{grid-template-columns:repeat(2,1fr)}
@@ -140,37 +300,52 @@ main{padding:15px}.topbar{padding:0 14px}
 .rank-grid,.macro-grid{grid-template-columns:1fr}
 .page-heading h2{font-size:18px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
+
 <div class="visual-bg">
 <canvas id="particles"></canvas>
-<div class="glow one"></div><div class="glow two"></div><div class="glow three"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="glow three"></div>
 <div class="scan"></div>
 </div>
 
 <div class="app">
+
 <header class="topbar">
 <div class="brand">
 <div class="brand-logo">✦</div>
-<div><div class="brand-name">CHICO POLICE</div><div class="brand-sub">NORTH AFRICA • OFFICIAL PORTAL</div></div>
+<div>
+<div class="brand-name">CHICO POLICE</div>
+<div class="brand-sub">NORTH AFRICA • OFFICIAL PORTAL</div>
+</div>
 </div>
 <div class="top-actions">
 <span class="system-status"><i class="status-dot"></i>النظام متصل</span>
-<button class="menu-button" onclick="toggleMenu()">☰</button>
+<button class="menu-button" onclick="toggleMenu()" aria-label="فتح القائمة">☰</button>
 </div>
 </header>
 
+<div id="overlay" onclick="toggleMenu()"></div>
+
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
 <div class="side-label">القائمة الرئيسية</div>
+
 <button class="nav-link active" data-page="home" onclick="navigate('home')"><span class="nav-icon">⌂</span>لوحة القيادة</button>
 <button class="nav-link" data-page="leadership" onclick="navigate('leadership')"><span class="nav-icon">🏛️</span>القيادة والإدارة</button>
 <button class="nav-link" data-page="ranks" onclick="navigate('ranks')"><span class="nav-icon">🎖️</span>الرتب العسكرية</button>
 <button class="nav-link" data-page="teams" onclick="navigate('teams')"><span class="nav-icon">🛡️</span>الفرق المتخصصة</button>
 
 <div class="side-label">الأنظمة والتعليمات</div>
+
 <button class="nav-link" data-page="laws" onclick="navigate('laws')"><span class="nav-icon">📜</span>اللائحة الداخلية</button>
 <button class="nav-link" data-page="discipline" onclick="navigate('discipline')"><span class="nav-icon">⚖️</span>القوانين التأديبية</button>
 <button class="nav-link" data-page="arrest" onclick="navigate('arrest')"><span class="nav-icon">🤝</span>قوانين الاعتقال</button>
@@ -178,6 +353,7 @@ main{padding:15px}.topbar{padding:0 14px}
 <button class="nav-link" data-page="guide" onclick="navigate('guide')"><span class="nav-icon">📖</span>دليل الشرطة</button>
 
 <div class="side-label">المعلومات</div>
+
 <button class="nav-link" data-page="news" onclick="navigate('news')"><span class="nav-icon">📢</span>الإعلانات والتحديثات</button>
 <button class="nav-link" data-page="search" onclick="navigate('search')"><span class="nav-icon">⌕</span>البحث في الموقع</button>
 
@@ -188,7 +364,10 @@ main{padding:15px}.topbar{padding:0 14px}
 </aside>
 
 <main>
+
+<!-- HOME -->
 <section class="page active" id="home">
+
 <div class="hero">
 <div class="hero-content">
 <div class="eyebrow">CHICO NORTH AFRICA • POLICE DEPARTMENT</div>
@@ -199,59 +378,67 @@ main{padding:15px}.topbar{padding:0 14px}
 </div>
 
 <div class="stats">
-<div class="stat"><div class="stat-top"><span>🎖️</span><span class="page-tag">RANKS</span></div><div class="stat-number">14</div><div class="stat-title">الرتب العسكرية</div></div>
+<div class="stat"><div class="stat-top"><span>🎖️</span><span class="page-tag">RANKS</span></div><div class="stat-number">14</div><div class="stat-title">المستويات العسكرية</div></div>
 <div class="stat"><div class="stat-top"><span>🛡️</span><span class="page-tag">UNITS</span></div><div class="stat-number">04</div><div class="stat-title">الفرق المتخصصة</div></div>
-<div class="stat"><div class="stat-top"><span>📜</span><span class="page-tag">RULES</span></div><div class="stat-number">27</div><div class="stat-title">قواعد اللائحة الداخلية</div></div>
-<div class="stat"><div class="stat-top"><span>📋</span><span class="page-tag">MACROS</span></div><div class="stat-number">23</div><div class="stat-title">المخالفات في المايكروز</div></div>
+<div class="stat"><div class="stat-top"><span>📜</span><span class="page-tag">RULES</span></div><div class="stat-number">27</div><div class="stat-title">قواعد اللائحة المعلنة</div></div>
+<div class="stat"><div class="stat-top"><span>📋</span><span class="page-tag">MACROS</span></div><div class="stat-number">23</div><div class="stat-title">المخالفات المعلنة</div></div>
 </div>
 
 <div class="section-title"><h3>الوصول السريع</h3><small>QUICK ACCESS</small></div>
+
 <div class="quick-grid">
 <div class="quick-card" onclick="navigate('laws')"><span class="quick-icon">📜</span><h4>اللائحة الداخلية</h4><p>قوانين العمل والانضباط</p></div>
 <div class="quick-card" onclick="navigate('discipline')"><span class="quick-icon">⚖️</span><h4>القوانين التأديبية</h4><p>المخالفات والعقوبات</p></div>
-<div class="quick-card" onclick="navigate('arrest')"><span class="quick-icon">🤝</span><h4>قوانين الاعتقال</h4><p>إجراءات الاعتقال الثمانية</p></div>
+<div class="quick-card" onclick="navigate('arrest')"><span class="quick-icon">🤝</span><h4>قوانين الاعتقال</h4><p>إجراءات الاعتقال</p></div>
 <div class="quick-card" onclick="navigate('macros')"><span class="quick-icon">📋</span><h4>المايكروز</h4><p>البحث عن المخالفات ومددها</p></div>
 </div>
+
 <div class="section-title"><h3>الجهة المشرفة</h3><small>ADMINISTRATION</small></div>
-<div class="panel"><h3>حكومة مدينة شيكو</h3><p>وزارة الداخلية</p><p class="sub">الجهة المؤسسة والمشرفة على فصيل الشرطة.</p></div>
+<div class="panel">
+<h3>حكومة مدينة شيكو</h3>
+<p>وزارة الداخلية</p>
+<p class="sub">الجهة المؤسسة والمشرفة على فصيل الشرطة.</p>
+</div>
 </section>
 
+<!-- LEADERSHIP -->
 <section class="page" id="leadership">
 <div class="page-heading"><div><h2>القيادة والإدارة</h2><p>الهيكل الإداري والتنظيمي للشرطة</p></div><span class="page-tag">COMMAND</span></div>
 <div class="panel"><h3>الجهة المؤسسة</h3><p>حكومة مدينة شيكو – وزارة الداخلية.</p></div>
-<div class="panel"><h3>القيادة العامة</h3><p>سيتم إدراج أسماء ومناصب القيادة بعد اعتمادها.</p></div>
+<div class="panel"><h3>القيادة العامة</h3><p>قائد الشرطة: السير أحمد.</p></div>
 <div class="panel"><h3>الإدارة والتنظيم</h3><p>قسم مخصص للهيكل الإداري والمسؤوليات الرسمية.</p></div>
 </section>
 
+<!-- RANKS -->
 <section class="page" id="ranks">
 <div class="page-heading"><div><h2>الرتب العسكرية</h2><p>التسلسل العسكري من المستوى 0 إلى 13</p></div><span class="page-tag">MILITARY RANKS</span></div>
-<input class="search-box" id="rankSearch" placeholder="ابحث عن رتبة..." oninput="filterRanks()">
+<input class="search-box" id="rankSearch" placeholder="ابحث عن رتبة أو رقم..." oninput="filterRanks()">
 <div class="rank-grid" id="rankGrid"></div>
 </section>
 
+<!-- TEAMS -->
 <section class="page" id="teams">
 <div class="page-heading"><div><h2>الفرق المتخصصة</h2><p>الوحدات التابعة لفصيل الشرطة</p></div><span class="page-tag">SPECIAL UNITS</span></div>
-<div class="panel"><h3>PPU</h3><p>وحدة متخصصة تابعة لفصيل الشرطة. تضاف المهام الرسمية بعد اعتمادها.</p></div>
-<div class="panel"><h3>FPU</h3><p>قسم مخصص لتعريف الوحدة واختصاصاتها.</p></div>
-<div class="panel"><h3>SWAT</h3><p>قسم مخصص لتعريف الوحدة واختصاصاتها.</p></div>
-<div class="panel"><h3>SRT</h3><p>قسم مخصص لتعريف الوحدة واختصاصاتها.</p></div>
+<div class="panel"><h3>PPU</h3><p>وحدة الدوريات المرورية.</p></div>
+<div class="panel"><h3>FPU</h3><p>وحدة أمن المنشآت.</p></div>
+<div class="panel"><h3>SWAT</h3><p>وحدة التدخل السريع.</p></div>
+<div class="panel"><h3>SRT</h3><p>القوات الخاصة.</p></div>
 </section>
 
-<!-- INTERNAL LAWS -->
+<!-- LAWS -->
 <section class="page" id="laws">
 <div class="page-heading"><div><h2>اللائحة الداخلية</h2><p>القوانين والأنظمة الداخلية لفصيل شرطة شيكو</p></div><span class="page-tag">INTERNAL LAWS</span></div>
-<div class="legal-warning">يجب على جميع أفراد الشرطة الالتزام باللوائح والتعليمات. نحرص على تطبيق القوانين لضمان سير العمل داخل الفصيل.</div>
+<div class="legal-warning">يجب على جميع أفراد الشرطة الالتزام باللوائح والتعليمات المعتمدة.</div>
 <div class="legal-group">
 <h3>📜 لائحة القوانين والأنظمة الداخلية</h3>
 <div id="internalLaws"></div>
 </div>
-<div class="panel"><h3>الجهة المشرفة</h3><p>حكومة مدينة شيكو – وزارة الداخلية.</p></div>
 </section>
 
-<!-- DISCIPLINARY -->
+<!-- DISCIPLINE -->
 <section class="page" id="discipline">
 <div class="page-heading"><div><h2>القوانين التأديبية</h2><p>المخالفات التأديبية والعقوبات المقررة</p></div><span class="page-tag">DISCIPLINARY</span></div>
-<div class="legal-warning">تُطبق العقوبات وفق لائحة فصيل الشرطة وقوانين الدولة. كل تحذيرين يعادلان توبيخاً واحداً، وثلاثة توبيخات تعني الإزالة من منصب ضابط الشرطة.</div>
+<div class="legal-warning">كل تحذيرين يعادلان توبيخاً واحداً، وثلاثة توبيخات تعني الإزالة من منصب ضابط الشرطة.</div>
 <div id="disciplineList"></div>
 </section>
 
@@ -278,21 +465,413 @@ main{padding:15px}.topbar{padding:0 14px}
 <!-- GUIDE -->
 <section class="page" id="guide">
 <div class="page-heading"><div><h2>دليل الشرطة</h2><p>الإرشادات والتنظيم الداخلي</p></div><span class="page-tag">POLICE GUIDE</span></div>
+
 <div class="accordion">
 <div class="accordion-head" onclick="toggleAccordion(this)"><span>التحذيرات المباشرة</span><span class="arrow">⌄</span></div>
 <div class="accordion-content">يجب توضيح سبب التحذير للمواطن بطريقة واضحة ومحترمة، وفق قوانين المدينة.</div>
 </div>
+
 <div class="accordion">
 <div class="accordion-head" onclick="toggleAccordion(this)"><span>التنويهات</span><span class="arrow">⌄</span></div>
 <div class="accordion-content">تُستخدم التنويهات لإيصال التعليمات والمعلومات التنظيمية بوضوح.</div>
 </div>
+
 <div class="accordion">
 <div class="accordion-head" onclick="toggleAccordion(this)"><span>حقوق المواطن أثناء الاعتقال</span><span class="arrow">⌄</span></div>
 <div class="accordion-content">يجب إبلاغ المواطن بسبب الاعتقال وقراءة الحقوق المقررة له وفق قوانين المدينة.</div>
 </div>
-<div class="panel"><h3>دليل المايكروز</h3><p>يمكن الرجوع إلى صفحة المايكروز للبحث عن رقم المخالفة ومدتها.</p><p class="sub">تُعرض المدد كما وردت في اللائحة المقدمة.</p></div>
+
+<div class="panel"><h3>دليل المايكروز</h3><p>يمكن الرجوع إلى صفحة المايكروز للبحث عن رقم المخالفة ومدتها.<
+
+  
+يمكن الرجوع إلى صفحة المايكروز للبحث عن رقم المخالفة ومدتها.</p></div>
 </section>
 
 <!-- NEWS -->
 <section class="page" id="news">
-<div class="page-heading"><div><h
+<div class="page-heading">
+<div><h2>الإعلانات والتحديثات</h2><p>آخر الأخبار والتنويهات الرسمية لفصيل الشرطة</p></div>
+<span class="page-tag">NEWS & UPDATES</span>
+</div>
+
+<div class="panel">
+<h3>📢 الإعلانات الرسمية</h3>
+<p>ستظهر هنا الإعلانات والتعليمات الجديدة الصادرة عن قيادة الشرطة.</p>
+<p class="sub">لم تتم إضافة إعلانات جديدة حالياً.</p>
+</div>
+
+<div class="panel">
+<h3>🔔 التحديثات</h3>
+<p>تُستخدم هذه الصفحة للإعلان عن أي تغييرات في الأنظمة أو الرتب أو الإجراءات.</p>
+</div>
+</section>
+
+<!-- SEARCH -->
+<section class="page" id="search">
+<div class="page-heading">
+<div><h2>البحث في الموقع</h2><p>ابحث عن المعلومات والصفحات المتاحة</p></div>
+<span class="page-tag">GLOBAL SEARCH</span>
+</div>
+
+<input class="search-box" id="globalSearchInput"
+placeholder="اكتب كلمة البحث..."
+oninput="runGlobalSearch()">
+
+<div id="globalResults">
+<div class="empty">اكتب كلمة للبحث في الموقع.</div>
+</div>
+</section>
+
+<footer>
+<strong>CHICO NORTH AFRICA POLICE</strong>
+<p>حكومة مدينة شيكو – وزارة الداخلية</p>
+<p>جميع الحقوق التنظيمية محفوظة © <span id="currentYear"></span></p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+/* =========================
+   بيانات الرتب
+========================= */
+
+const ranks = [
+{level:0,name:"مجند"},
+{level:1,name:"عسكري"},
+{level:2,name:"عريف"},
+{level:3,name:"رقيب"},
+{level:4,name:"رقيب أول"},
+{level:5,name:"ملازم"},
+{level:6,name:"نقيب"},
+{level:7,name:"رائد"},
+{level:8,name:"عقيد"},
+{level:9,name:"غير محددة"},
+{level:10,name:"غير محددة"},
+{level:11,name:"غير محددة"},
+{level:12,name:"غير محددة"},
+{level:13,name:"غير محددة"}
+];
+
+/* =========================
+   البيانات القانونية
+   أضف النصوص الأصلية هنا
+========================= */
+
+const internalLaws = [];
+const disciplineRules = [];
+const arrestRules = [];
+const macros = [];
+
+/* =========================
+   عرض البيانات
+========================= */
+
+function renderRanks(list = ranks){
+const container = document.getElementById("rankGrid");
+if(!container) return;
+
+container.innerHTML = list.map(rank => `
+<div class="rank-card">
+<div class="rank-number">${rank.level}</div>
+<div class="rank-info">
+<strong>${escapeHTML(rank.name)}</strong>
+<small>المستوى العسكري ${rank.level}</small>
+</div>
+</div>
+`).join("") || `<div class="empty">لا توجد نتائج مطابقة.</div>`;
+}
+
+function renderLegalList(containerId,list){
+const container = document.getElementById(containerId);
+if(!container) return;
+
+if(!list.length){
+container.innerHTML = `<div class="empty">لم تتم إضافة البيانات الأصلية بعد.</div>`;
+return;
+}
+
+container.innerHTML = list.map((item,index)=>`
+<div class="legal-item">
+<strong>${escapeHTML(item.title || "البند "+(index+1))}</strong>
+<div>${escapeHTML(item.description || "")}</div>
+${item.note ? `<small>${escapeHTML(item.note)}</small>` : ""}
+</div>
+`).join("");
+}
+
+function renderMacros(list = macros){
+const container = document.getElementById("macroGrid");
+const count = document.getElementById("macroCount");
+if(!container) return;
+
+if(count) count.textContent = `عدد النتائج: ${list.length}`;
+
+if(!list.length){
+container.innerHTML = `<div class="empty">لم تتم إضافة بيانات المايكروز الأصلية بعد.</div>`;
+return;
+}
+
+container.innerHTML = list.map(item=>`
+<div class="macro-card">
+<div class="macro-code">${escapeHTML(String(item.code))}</div>
+<div class="macro-name">${escapeHTML(item.name)}</div>
+<div class="macro-time">المدة: ${escapeHTML(String(item.time))}</div>
+</div>
+`).join("");
+}
+
+/* حماية النصوص المعروضة */
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+}
+
+/* =========================
+   التنقل بين الصفحات
+========================= */
+
+function navigate(pageId){
+const target = document.getElementById(pageId);
+if(!target || !target.classList.contains("page")) return;
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+link.classList.toggle("active",link.dataset.page === pageId);
+});
+
+target.classList.add("active");
+closeMenu();
+
+history.replaceState(null,"","#"+pageId);
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+window.addEventListener("hashchange",()=>{
+const pageId = location.hash.replace("#","");
+if(document.getElementById(pageId)?.classList.contains("page")){
+navigate(pageId);
+}
+});
+
+/* =========================
+   القائمة الجانبية
+========================= */
+
+function toggleMenu(){
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+sidebar.classList.toggle("open");
+overlay.classList.toggle("show");
+}
+
+function closeMenu(){
+document.getElementById("sidebar").classList.remove("open");
+document.getElementById("overlay").classList.remove("show");
+}
+
+/* =========================
+   البحث والتصفية
+========================= */
+
+function filterRanks(){
+const query = document.getElementById("rankSearch").value.trim().toLowerCase();
+
+const filtered = ranks.filter(rank=>
+String(rank.level).includes(query) ||
+rank.name.toLowerCase().includes(query)
+);
+
+renderRanks(filtered);
+}
+
+function filterMacros(){
+const query = document.getElementById("macroSearch").value.trim().toLowerCase();
+
+const filtered = macros.filter(item=>
+String(item.code).toLowerCase().includes(query) ||
+String(item.name).toLowerCase().includes(query) ||
+String(item.time).toLowerCase().includes(query)
+);
+
+renderMacros(filtered);
+}
+
+/* =========================
+   القائمة المنسدلة
+========================= */
+
+function toggleAccordion(element){
+const accordion = element.closest(".accordion");
+if(!accordion) return;
+
+accordion.classList.toggle("open");
+}
+
+/* =========================
+   البحث الشامل
+========================= */
+
+function runGlobalSearch(){
+const input = document.getElementById("globalSearchInput");
+const output = document.getElementById("globalResults");
+const query = input.value.trim().toLowerCase();
+
+if(!query){
+output.innerHTML = `<div class="empty">اكتب كلمة للبحث في الموقع.</div>`;
+return;
+}
+
+const pages = [
+{id:"home",name:"لوحة القيادة"},
+{id:"leadership",name:"القيادة والإدارة"},
+{id:"ranks",name:"الرتب العسكرية"},
+{id:"teams",name:"الفرق المتخصصة"},
+{id:"laws",name:"اللائحة الداخلية"},
+{id:"discipline",name:"القوانين التأديبية"},
+{id:"arrest",name:"قوانين الاعتقال"},
+{id:"macros",name:"المايكروز"},
+{id:"guide",name:"دليل الشرطة"},
+{id:"news",name:"الإعلانات والتحديثات"}
+];
+
+const pageResults = pages.filter(page=>
+page.name.toLowerCase().includes(query)
+);
+
+const rankResults = ranks.filter(rank=>
+rank.name.toLowerCase().includes(query) ||
+String(rank.level).includes(query)
+);
+
+const macroResults = macros.filter(item=>
+String(item.code).toLowerCase().includes(query) ||
+String(item.name).toLowerCase().includes(query)
+);
+
+let html = "";
+
+pageResults.forEach(page=>{
+html += `
+<div class="result">
+<strong>صفحة:</strong> ${escapeHTML(page.name)}
+<button class="primary-button" style="float:left;padding:6px 12px"
+onclick="navigate('${page.id}')">فتح</button>
+</div>`;
+});
+
+rankResults.forEach(rank=>{
+html += `
+<div class="result">
+<strong>رتبة:</strong> ${escapeHTML(rank.name)}
+— المستوى ${rank.level}
+</div>`;
+});
+
+macroResults.forEach(item=>{
+html += `
+<div class="result">
+<strong>${escapeHTML(String(item.code))}</strong>
+— ${escapeHTML(item.name)}
+</div>`;
+});
+
+output.innerHTML = html || `<div class="empty">لم يتم العثور على نتائج.</div>`;
+}
+
+/* =========================
+   خلفية الجسيمات المتحركة
+========================= */
+
+(function(){
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+if(!ctx) return;
+
+let particles = [];
+let width = 0;
+let height = 0;
+
+function resize(){
+const ratio = Math.min(window.devicePixelRatio || 1,2);
+
+width = window.innerWidth;
+height = window.innerHeight;
+
+canvas.width = width * ratio;
+canvas.height = height * ratio;
+canvas.style.width = width + "px";
+canvas.style.height = height + "px";
+
+ctx.setTransform(ratio,0,0,ratio,0,0);
+
+const count = Math.min(65,Math.floor(width / 17));
+
+particles = Array.from({length:count},()=>({
+x:Math.random()*width,
+y:Math.random()*height,
+r:Math.random()*2+0.5,
+vx:(Math.random()-.5)*.35,
+vy:(Math.random()-.5)*.35,
+alpha:Math.random()*.5+.15
+}));
+}
+
+function animate(){
+ctx.clearRect(0,0,width,height);
+
+particles.forEach(p=>{
+p.x += p.vx;
+p.y += p.vy;
+
+if(p.x < 0 || p.x > width) p.vx *= -1;
+if(p.y < 0 || p.y > height) p.vy *= -1;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle = `rgba(255,116,23,${p.alpha})`;
+ctx.fill();
+});
+
+requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+window.addEventListener("resize",resize);
+})();
+
+/* =========================
+   تشغيل الموقع
+========================= */
+
+document.getElementById("currentYear").textContent =
+new Date().getFullYear();
+
+renderRanks();
+renderLegalList("internalLaws",internalLaws);
+renderLegalList("disciplineList",disciplineRules);
+renderLegalList("arrestList",arrestRules);
+renderMacros();
+
+const initialPage = location.hash.replace("#","");
+
+if(document.getElementById(initialPage)?.classList.contains("page")){
+navigate(initialPage);
+}
+</script>
+
+</body>
+  </html>
+  
