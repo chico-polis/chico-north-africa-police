@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرطة شيكو شمال إفريقيا</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:#101820;color:#fff;
+font-family:Arial,sans-serif;line-height:1.8;
+}
+header{
+padding:22px 7%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #ffffff20;
+}
+.logo{color:#ff8a24;font-weight:bold;font-size:20px}
+nav a{color:#ddd;text-decoration:none;margin:8px;font-size:14px}
+.hero{
+min-height:78vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+padding:40px 20px;
+background:radial-gradient(ellipse at center,#263747,#101820 70%);
+}
+.hero h1{font-size:clamp(30px,7vw,58px);color:#ff8a24}
+.hero p{color:#d9e0e7;margin:12px}
+.btn{
+display:inline-block;margin-top:25px;padding:12px 28px;
+background:#ff8a24;color:#101820;text-decoration:none;
+border-radius:7px;font-weight:bold;
+}
+section{padding:65px 8%;text-align:center}
+h2{color:#ff8a24;margin-bottom:25px;font-size:28px}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;margin-top:25px
+}
+.card{
+background:#1b2732;padding:25px;border-radius:12px;
+border:1px solid #ffffff15;transition:.35s;
+}
+.card:hover{transform:translateY(-8px);border-color:#ff8a24}
+.card h3{color:#ff8a24;margin-bottom:10px}
+p{color:#d9e0e7}
+footer{padding:30px;text-align:center;background:#0b1117;color:#aaa}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CHICO POLICE</div>
+<nav>
+<a href="#about">عن الإدارة</a>
+<a href="#teams">الفرق</a>
+<a href="#rules">القوانين</a>
+</nav>
+</header>
+
+<div class="hero">
+<p>حكومة مدينة شيكو شمال إفريقيا | وزارة الداخلية</p>
+<h1>شرطة مدينة شيكو شمال إفريقيا</h1>
+<p>الانضباط يصنع القوة، والقانون فوق الجميع.</p>
+<p>قائد الفصيل: Sir Ahmed</p>
+<a class="btn" href="#about">اكتشف الإدارة</a>
+</div>
+
+<section id="about" class="reveal">
+<h2>نبذة عن الإدارة</h2>
+<p>تُعد إدارة شرطة مدينة شيكو شمال إفريقيا مؤسسة تابعة لحكومة المدينة وتعمل تحت إشراف وزارة الداخلية، وتهدف إلى المحافظة على النظام وتطبيق قوانين الدولة داخل عالم الرول بلاي.</p>
+</section>
+
+<section class="reveal">
+<h2>رسالتنا ورؤيتنا</h2>
+<div class="cards">
+<div class="card">
+<h3>رسالتنا</h3>
+<p>تطبيق القوانين، وتعزيز الانضباط، وتطوير قدرات الأفراد، وضمان تجربة رول بلاي عادلة ومنظمة.</p>
+</div>
+<div class="card">
+<h3>رؤيتنا</h3>
+<p>بناء مؤسسة شرطية نموذجية قائمة على الاحترافية والشفافية والعمل الجماعي.</p>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>الهيكل التنظيمي</h2>
+<div class="cards">
+<div class="card"><h3>حكومة المدينة</h3><p>الجهة المؤسسة</p></div>
+<div class="card"><h3>وزارة الداخلية</h3><p>الإشراف الإداري</p></div>
+<div class="card"><h3>قيادة الشرطة</h3><p>Sir Ahmed</p></div>
+<div class="card"><h3>الفرق والأفراد</h3><p>تنفيذ المهام الشرطية</p></div>
+</div>
+</section>
+
+<section id="teams" class="reveal">
+<h2>الفرق الشرطية</h2>
+<div class="cards">
+<div class="card"><h3>PPU</h3><p>الدوريات المرورية وتنظيم حركة السير.</p></div>
+<div class="card"><h3>FPU</h3><p>تأمين المنشآت والمواقع المهمة.</p></div>
+<div class="card"><h3>SWAT</h3><p>التدخل في مواقف الرول بلاي عالية الخطورة.</p></div>
+<div class="card"><h3>SRT</h3><p>دعم العمليات والمهام الشرطية المتخصصة.</p></div>
+</div>
+</section>
+
+<section id="rules" class="reveal">
+<h2>القوانين والأنظمة</h2>
+<div class="card">
+<p>تلتزم جميع العناصر الشرطية بالقوانين التأديبية واللوائح الداخلية وإجراءات الاعتقال المعتمدة.</p>
+<a class="btn" href="rules.html">عرض القوانين</a>
+</div>
+</section>
+
+<footer>
+CHICO NORTH AFRICA POLICE
+<p>الانضباط يصنع القوة</p>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting)entry.target.classList.add('show');
+});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
